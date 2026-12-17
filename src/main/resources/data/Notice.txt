@@ -1,0 +1,3035 @@
+Day01 수요일 ====================================================================
+	1	KDT 훈련 과정 전반의 운영 방식과 목표를 이해 할 수 있다.
+	2	출결 처리 방식, 지각·결석 기준, 수료 요건을 명확히 인지할 수 있다.
+	3	백엔드 개발자 양성을 위한 학습 로드맵을 이해하고 설계 할 수 있다. [ Java → Spring → Backend 실무]
+	4	Java·Spring 기반 백엔드 개발의 전체 인트로 프로세스를 이해할 수 있다.
+
+
+[ETC] 
+
+SQLD	 63회     :   10월 12~16일 접수, 11월 14일 시험 일정
+정보처리기사  :	3회 필기 8월 7일~9월 1일 CBT, 실기 10월 25일
+리눅스마스터  :	하반기 회차 응시 가능_리눅스마스터 2급 권장
+
+
+자바공통 튜터리얼 및 메인   https://docs.oracle.com/javase/8/docs/index.html 
+자바API_8 https://docs.oracle.com/javase/8/docs/api/index.html 
+
+자바책  https://docs.oracle.com/javase/specs/jls/se25/html/index.html 
+자바API_25   https://docs.oracle.com/en/java/javase/25/
+스프링  https://spring.io/ 
+
+
+
+https://typing.io/
+https://www.kocw.net/home/index.do
+https://www.kmooc.kr/
+https://www.techblogposts.com/ko
+https://news.hada.io/
+https://yozm.wishket.com/
+https://okky.kr/
+
+
+** 숙제
+C -> compiler ? 프로그래밍 언어로 작성된 
+        Interpreter ?
+
+JVM(java virtual Machine: OS에 독립적으로 java 프로그램을 실행
+
+
+Day02 ====================================================================
+1. 참조를 알아보자 ( . )
+
+System.out.println()    ->  시스템의 표준출력장치를 통해 출력하는 메소드를 호출   
+
+왼쪽에 있을 수록 더 큼
+
+test       이름  변수
+test()     함수
+.test()    메소드
+
+변수, 함수, 메소드 등은 호출하면 값[=문자 정수 실수 문자열 주소등] 을 리턴한다
+
+클래스 안에 멤버인 메소드를 호출할 때 static 메소드는 class명.멤버() 로 바로 출력 가능하고
+Non-static 은 주소를 생성해줘야 한다
+
+1.1 주소를 지칭하는 연산자 - point
+.  *  &  ->  (java에서는 . 만 사용)
+
+참조관계에서는  CRUD 가능한 관계  create(생성) read(읽기) update(수정) delete(삭제)
+주소를 통해 CRUD 하는 관리형태 (웹사이트)
+
+모듈 - 패키지가 묶여있다
+패키지- 폴더로 묶여있다
+
+
+
+2. 클래스란?   사용자 자료형 = userDataType
+                      class = 속성 + 기능
+                      class = Field +  Method
+                      Field  = 상수  = 값 = public static final double PI : 호출 Math.PI
+
+
+
+    [선언]
+            [접근제한자 public | protected | {default} | private ]  속성  class  userName{
+                        NESTED | FIELD | CONSTR | METHOD
+            }
+
+    [ex]
+
+      class Test{
+        public static final double JUM_SU = 50.0;	// 선언과 동시에 변수가 상수가 된다. = static final
+        public static double a = 50.0;	// 선언과 동시에 변수가 된다. = static
+
+        public static void main(String[] args) {
+                     a = 100; 변수는 값 변경 재대입가능 / 필드는 불가능
+                     JUM_SU = 100; // XXXX  필드는 불가능
+                     System.out.println(JUM_SU);  // 50.0
+              } 
+        public static void AA() {}
+        public static void BB() {}
+        public void DD() {}
+
+     }
+
+      class Aa{
+               Public static void main(String[] args) {
+                       System.out.println(Test.JUM_SU);    // 50.0
+              }
+       }
+
+
+접근제한자    
+   public                       공개
+   protected                  우리끼리만 공개
+   {default}-안쓰는거       같은 패키지 내에서만 공개
+   private                      비공개
+
+3. 리터럴 = boolean  / 정수형(4 =int) / 실수형(8= double) / 문자(2 = char) ’ ‘  / 문자열[주소참조형] “ ”
+
+
+
+
+  0 ,1 = 1bit   * 8 =8비트 8bit  =64비트² 1byte =0.001킬로바이트 -128 ~ 127 = &주소생성
+ 메모리에서 1byte 당 주소가 하나 생성된다
+Stream = 데이터를 byte 단위로 변환 후 이동[입출력] 되는 통로
+
+임시기억장소 : 버퍼, 클립보드, 누산기, 레지스터
+
+키보드 -> A -> byte -> 저장
+
+100 = 4byte 만들고 bit 변환후 값 저장
+
+Int a = 100; // 4byte -> 100을 대입
+double b = 100.0; // 8byte -> 100.0을 대입
+char ch = ‘A’  // 2byte -> ‘A’ 을 대입
+
+============================================
+
+* 자바의 선언과 [실행단위=JVM의 로딩단위] 는 class 이다.
+      
+    1)  javac AA.java  ->  AA.class(바이트코드)  -> [JVM -main()]  ->  java AA
+
+       class AA{}
+
+     2) javac BB.java  ->  BB.class  -> java BB
+
+      public class BB{}
+                 class DD{}
+
+
+     3) javac YY.java  -> YY.class   YY$ZZ.clsss  -> java YY
+
+       Class YY{
+                 Class ZZ{}
+      }
+
+   
+     4)  javac XX.java  -> YY.class  XX$ZZ.class XX$KK.class -> java XX
+
+      public  class XX{
+                 protected class ZZ{}
+                  class KK{}
+      }
+
+
+====> .java소스파일  -> 컴파일(javac) -> .class 바이트코드  ->  JVM 클래스 로딩  -> 실행
+
+
+Day02 8월 20일
+ =======================
+1. 프로그램 설치_디렉토리 구조 및 자바 파일 구현 연동을 이해하고 설명할 수 있다.
+
+bin/java.exe
+bin/javac.exe
+
+- 식별자 규칙을 활용해서 파일의 클래스 생성 및 저장 후 컴파일 할 수 있다.
+- 여러개의 클래스를 단일 클래스, 중첩 클래스를 만들어서 컴파일 후 생성되는 클래스를 확인 할 수 있다.
+- javac 명령어로 Java 파일을 컴파일하고, class 파일 생성 확인
+- java 명령어로 컴파일된 클래스 실행
+
+2. 클래스 선언을 단일, 중첩, 패키지 단위로 구현하고 컴파일 후 실행할 수 있다.
+
+- 모듈Modul -> 패키지 -> 클래스(기본실행단위) -> 파일(실제 디스크 저장 물리단위)
+- 패키지 -> 클래스(기본실행단위 -> 파일(실제 디스크저장 물리단위)
+
+3. 자바의 접근제한자를 종류별로 이해할 수 있다.
+
+4. 자료형(Data Type)을 이해하고 각 타입의 크기와 특징을 학습한다.
+
+5. static 메서드의 개념과 호출 방식(클래스명.메서드명())을 숙지하고 호출할 수 있다.
+
+Day03 8월 21일
+ ===================================
+
+1. OS와 프로그램간의 메모리 호환 및 프로세스 구조 연동을 확인하고 설명할 수 있다.
+- OS는 프로세스와 물리 메모리를 관리하고 JVM은 그 위에서 논리적인 실행을 환경과 메모리 구조를 구성한다.
+
+2. JVM 구조 및 연동과 내부 구현 속성을 확인하고 이해할 수 있다
+- 클래스 로딩, 바이트코드 실행, 메모리 관리를 담당한다.
+- Method Area : 클래스 정보와 static 데이터 관리
+  Stack : 메서드 호출, 지역변수 관리
+  Heap : 객체와 인스턴스 저장 및 GC 관리
+
+  OS  / MemoryMap  -> Program M/M
+
+   CS = Code Segment : 실행코드영역 -> 컴파일된 프로그램의 명령어
+   DS = Data Segment :  전역데이터영역  -> 전역변수, static 데이터 등
+   static = 정적데이터 영역 -> static, class, struct, union, function, user_datatype을 선언과 동시에 주소가 생성되어 프로그램이 실행되는 동안 정적 데이터로 관리
+   Heap = 자유영역공간 -> 동적메모리 영역 : new 연산자를 이용해서 객체를 생성하면 자유영역공간에 메모리를 확보했다가 실행이 끝나면 소거되는 공간
+   Stack = 호출메모리 영역 : 고정메모리 = 함수/메소드호출, 매개변수, 지역변수 등
+
+ Os Memory  -> JVM  
+
+                               -> Heap : new 객체생성 -> Eden -> Gc -> Old -> 프로그램 종료시 소거
+                               -> Stack : 지역변수/ 참조 등 호출 영역
+
+ JVM 은 OS로부터 메모리를 할당받아 Stack, Heap 등의 영역을 관리하고, 객체는 주로 Heap에 생성되며 더이상 참조되지 안허나 종료시에는 Gc가 찾아 메모리를 회수 한다.
+   -> G1, GC, ZGC 등 
+
+
+
+3. JAVA 와 OpenJDK를 이해하고 설명할수 있다.
+
+
+=====================================
+
+기본 문법: 키워드 ->변수 상수 -> 자료형[연산자] ->제어문(반복문, 선택문, 흐름제어문) -> 배열 ->클래스[Object Array] -> 상속 -> 다형성(추상화)
+활용 : 예외처리 -> 람다식 -> 데이터 처리 -> 파일 입출력 -> DB -> DB+JAVA = JDBC -> [네트워크,스레드] -> Spring -> SpringBoot -> SpringAI ->웹 ->Spring
+
+
+Day4
+==================================================
+
+^!!! JVM이 RAM을 직접 관리하는 것이 아니라, OS가 제공한 가상 주소 공간을 JVM이 Heap-Stack 등의 용도로 사용하고, 
+실제 RAM과 Page File(pagefile.sys)의 매피은 OS가 관리한다
+
+Page File = Window의 가상 메모리 구성 요소 / RAM 공간확보, 가상 매모리 지원 관리 등
+
+
+1. 자바의 연산자 종류를 이해하고 목적에 맞게 사용할 수 있다.
+
+2. 산술,비교,논리,대입,증감 연산자를 활용하여 계산 및 조건식을 작성할 수 있다.
+- 산술 연산자 : 수치 계산용
+- 비교 논리 연산자 : 조건문, 반복문 등과 함께 사용
+- 대입, 증감 연산자 : 계산 결과를 저장하거나 반복문값 변화 처리용
+
+3. 연산자 우선순위를 이해하고, 예상과 다른 결과가 발생하는 상황을 설명할 수 있다.
+
+4. 연산자 결과를 메소드 반환값으로 설계하여 프로그램 흐름에 적용할 수 있다.
+
+5. 메소드 선언 및 호출하는 방법을 이해하고 설명할 수 있다.
+
+———————————————————————————————————————
+
+
+static 영역 : static, class로 선언된 원형은 선언과 동시에 주소가 생성된다.
+
+내장함수 = 윈도우 함수
+
+cs, ds, static, stack, heap
+
+
+static, stack  / heap
+
+
+
+heap
+
+
+——————————————————————————————————
+
+
+static/     &Test, %Test.test(), &test.test01(),
+stack     %Test.test02(),  &a_exam &a_exam &a_exam.main
+
+
+
+
+Day5
+===========================================
+1. static return  메서드를 작성하고 호출하는 방법을 학습한다,
+
+2. Object 클래스의 주요 메서드와 역할을 이해하고 활용할수 있다.  _userData Type의 [메모리할당 및 실행시 생성되는] 메타정보
+
+3. 주소 객체를 생성하고, 이를 활용하여 non-ststic 멤버를 다룰 수 있다.
+
+4. 클래스 선언과 생성자 오버로딩의 개념을 이해하고, 다양한 매개변수를 받는 생성자를 구현할 수 있다.
+
+
+Day6
+===========================================
+
+1. 클래스 선언과 생성자 오버로딩의 개념을 이해하고, 다양한 매개변수를 받는 생성자를 구현할 수 있다.
+
+2. 클래스 내부에서 ㅇ러 개의 생성자를 정의하고, 인자의 개수나 타입이 다를 때 적절한 생성자를 호출하는 방법을 학습한다.
+
+3. 캡슐화(Encapsulation)의 개념과 필요성을 이해하고, 정보 은닉을 통해 데이터 보호 방법을 설명할 수 있다.
+ - private 접근 제어자를 사용하여 ㅡㄹ래스의 멤버 변수를 외부에서 직접 접근하지 못하도록 설정하고, 이를 통해 데이터 무결성을 유지하는 방법
+
+4. Getter 와 Setter 메서드를 활용하여 캡슐화된 필드에 안전하게 접근하고 수정할 수 있다.
+
+5. 모든 클래스는 생성자가 존재한다.
+
+class Score {
+	private String name;
+	private int kor, eng, mat;
+	private int tot, avg;
+
+public.Score(){
+	this(“noname”,0,0,0);
+
+	// this.name = “noname”;
+	// kor = eng = mat = 0;
+	}
+public.Score(String name){
+	this(name,10,10,10);
+
+	// this.name = name;
+	// kor = eng = mat = 10;
+	}
+public.Score(String name, int k, int e, int m){
+	this.name = name;
+	this.kor = k;
+	this.eng = e;
+	this.mat = m;
+	}
+
+public void setName(String name){
+	this.name = name;
+	}
+public String getName(){
+	return name;
+	}
+
+	public int getTot(){}  
+	public int getAvg(){}
+}
+
+
+============실습강의============
+OOP(Object oriented Programming) Language
+-> class 변수 = new 생성자(); -> heap “instance”
+
+type(데이터가 들어오는 형태) - 기본, 참조
+
+String =  참조타입이지만 기본타입으로도 사용
+
+referance - class, userData type(사용자 정의)
+
+class Test{
+	// fiedl(속성)
+
+       // contructor(생성자)
+
+       // method(기능)
+}
+
+
+record = 생성자와 getter를 자동으로 만들어줌, 모든 필드가 final
+
+
+
+
+java.lang  -> System 
+
+StringBuilder   / StringBuffer /  
+
+
+
+Day7
+===================================================
+
+1. 객체 생성 후 메소드를 반복문 또는 제어문과 함께 호출하는 흐름을 이해할 수 있다.
+
+2. 제어문의 개념(if / else)을 이해하고 조건식과 함께 프로그램 흐름 제어에 적용할 수 있다.
+
+3. 제어문(swich)의 구조와 동작 방식을 잏하고 분기 처리에 적용할 수 있다.
+
+4. if / else (조건식의 판정 = true, false) 와 swich(선택문) 제어문의 차이를 이해하고 상황에 맞게 선택하여 사용할 수있다.
+
+5. 반복문의 개념과 필요성을 이해하고 프로그램 흐름에서 반복처리목적을 설명할 수 있다.
+
+제어문 : 구문의 흐름을 제어하는것, 중첩문으로 사용할 수 있다.
+	조건문(비교문) : if
+	선택문  :  swich
+	반복문  -  입력반복문 while , do_while
+  		    -  출력반복문 for  
+	흐름제어문  : return_메소드종료 , break_제어문중단 , continue_반복실행
+       *goto  ,const는 키워드 선언만, 사용은 하지않는다.
+======================================================
+
+// method chanining 
+StringBuilder sb = new StringBuilder();
+sb.append(“———————Wn”)
+  .append(“1. 전체출력Wn”)
+  .append(“2. 선택출력Wn”)
+  .append(“3. 입력Wn”)
+  .append(“4. 수정Wn”)
+  .append(“——————Wn”)
+
+java? 
+
+OOP(객체지향프로그램) -> class
+
+구문: statments
+표현식: Expression
+
+Day8
+============================================================
+
+1. if와 switch 문을 활용하여 조건을 평가하고 프로그램의 흐름을 제어할 수 있다.
+
+2. 반복문(for, while, do-while)을 이해하고 상황에 맞게 활용할 수 있다.
+- for 루프를 사용하여 정해진 횟수만큼 반복되는 로직을 구현할 수 있다.
+- while 루프를 활용하여 특정 조건이 충족될때까지 반복되는 코드를 작성할 수 있다,
+- do-while 루프를 이용하여 코드를 최소 한번 실행한 후, 조건을 확인하여 반복을 결정하는 구조를 익힌다.
+
+3. switch 문을 활용하여 다중 분기 구조를 이해하고 활용할 수 있다.
+
+4. 중첩문을 활용하여 복잡한 조건을 효율적으로 처리할 수 있다.
+
+5. 제어 변수를 통해 구문의 흐름을 설명할 수 있다.
+
+실습강사———————————————————————————————————
+
+type 변수 = 값;
+primitive type = 기본
+reference type =  class  “object” 속성+기능 construct -> new 
+
+method : 접근제한자  static(non-static) return type methodName(parameter){} 
+
+if 
+switch(선택)
+
+
+Day09
+================================================================
+1. 상속(Inheritance)의 개념과 필요성을 이해하고 설명할 수 있다.
+
+2. 부모 클래스(Super class)와 자식 클래스(Sub Class)의 관계를 이해학 상속 구조를 구현 할 수 있다.
+
+3. Extentds를 이용하여 클래스를 상속하고 부모 클래스의 멤버를 재사용할 수 있다.
+
+4. this와 super의 차이를 이해하고, 상속 관계에서 생성자와 멤버에 접근할 수 있다.
+
+5. 메서드 오버라이딩(Overriding)의 개념과 규칙을 이해하고 부모의 메서드를 자식 클래스에서 재정의할 수 있다.
+
+
+————————————————
+int[ ] ar;
+
+int ar[ ];
+
+var arVar = new int [ ] {10,20,30};
+
+참조 변수를 선언 -> null 값  : 객체를 초기화하는 연산자!
+
+동적할당에서는 생성자 필수!!
+
+int [ ] ar = {10,20,30,40,50} - 나열형 상수로 배열 생성과 초기화 동시 수행
+
+int [ ] ar; 
+ar = {10,20,30};  // 컴파일 오류
+ar = new int[ ]{10,20,30};  가능(재대입)
+
+int [ ] score = {10,20,30,40,50}
+
+for(int i =0; i < 5; i++){
+	System.out.println(score[i]);
+}
+
+
+for(int i = 0; i < scoer.length; i++) {
+	System.out.println(score[i]);
+}
+
+int i =0;
+for(   , i <score.length; ) {
+  명령;
+  i++
+}
+
+foreach문으로 배열순회
+
+int[ ] scores = {90,80,1000,70,85);
+
+for (int score:scores) {
+	System.out.print(score + “ “ );
+}
+
+
+
+java?  객체지향언어 이며 크로스 플래폼을 지원, 플랫폼에 독립적
+
+Type 변수 = 값;
+type
+-primitve 타입
+-referance 타입- 주소를 참조하는 타입 ,클래스, 
+
+class - 속성+기능 사용자 자료형  new constuctor(); (non-static Metod) 
+
+
+제어문
+- 조건문 if / switch
+- 반복문 for / while( do~ while)
+
+배열
+- 동일한 타입의 여러값을 하나의 이름으로 관리하는 객체 
+
+클래스를 상속하는 이유
+
+
+Day10 9월 2일 ===============================================================
+클래스 => 상속 => 다향성
+
+1.상속(inheritance) 의 개념과 필요성을 이해하고 설명할수 있다
+ 	- extends  상위클래스의 멤버를 하위 클래스에서 재사용 확장
+
+2. 부모 클래스와 자식 클래스의 관계를 이해하고 상속 구조를 구현할 수 있다.
+	- 단일 상속의 원칙과 다중구현의 원칙
+
+3. extends를 이용하여 클래스를 상속하고 부모 클래스의 멤버를 재사용할 수 있다.
+
+4. this 와 super의 차이를 이해하고, 상속 관계에서 생성자와 멤버에 접근할 수 있다.
+	- this : 현재 오브젝트를 지칭하는 연산자      this() 내부생성자 호출
+	- super : 선조 오브젝트를 지칭하는 연산자  super() 선조생성자 호출  _ jdk22+ {super() 호출값 검증 및 변수 선언 허용}
+
+	class my extends mt_super{
+
+		my(){
+			// 오류 검증 코드 적용가능  jdk22 +
+			super();   // 선조의 기본 생성자 명시 호출!
+			명령; …
+			}
+	}
+
+
+
+5. 메서드 오버라이딩(Overriding)의 개념과 규칙을 이해하고 부모의 메서드를 자식 클래스에서 재정의 할 수 있다.
+	=> 상속받은 인스턴스 메소드를 하위 클래스에서 재정의  _
+       => 시그니처(이름, 파라미터, 반환타입) 완변일치 // 접근제한자는 선조보다 같거나 넒어야 한다
+	@Target(value=METHOD)
+        @Retention(value=SOURCE)
+        public @interface Override        => Annotation Types   -> 실행시 사라지지 않는 주석!!!
+
+	
+    
+ 
+
+
+
+this 와 super
+
+
+[String pool] -> 문자열 관리 테이블(해시테이블로 관리)
+ 0. “abc” &100
+
+
+interface  - 공통상수집합 / 계획수립 absteact method / default method() {}  - .class 로 저장된다. 클라스는 아니다.
+                  생성자 없음 / 객체생성 불가능
+abstract  class - 생성자 있음 / 상수 / abstract method / static method / non- static method / 객체생성 불가능
+
+
+
+* 공통문법
+1. 추상메서드를 가진 인터페이스나 추상클래스는 반드시 상속을 받는 후손이 메소드 재정의를 해야 한다.
+2. 만일 재정의 하지 않으면 후손은 추상클래스가 되어 객체 생성이 불가능하다.
+
+
+
+
+
+
+
+public static void main(String[] args) { }
+public abstract void prn();
+
+
+
+java
+OOP
+- 추상화  : 복잡한 개념들을, 공통적인 부분들을 모아서 하나의 큰 개념으로 단순화
+- 상속     : 부모의 것을 자식이 가져다 쓰는것(+ override)
+- 다형성  : 같은 기능을 다른 객체마다, 자신에게 맞게 사용
+- 캡슐화  : 정보 은닉, 외부에서 접근하는 것을 제어
+
+객체지향 : 어떤 객체가 어떤 “책임”을 가지고 있음 -> 확장하기 좋음
+
+java00_test/exam
+
+interface : 클래스가 구현해야 하는 규칙
+
+array copy // 객체 배열일 경우!
+
+shallow - 얖은복사 객체 요소를 같이 참조
+deep - 깊은복사 객체요소를 새로 만들어서 복사 값만 같음
+
+
+class : 속성과 기능을 가진 사용자 정의 자료형 -> 확장 하기 좋음
+- 추상화(abstraction)
+- 캡슐화(encapsulation)
+- 상속(inheritance) : 부모 클래스의 모든것을 가져다 쓰는것(final, constructor 제외)
+
+subclass extends superclass
+ super 부모객체     super() : 부모생성자
+ this    자신객체     this()    :  내부생성자
+
+				class Test { 
+						public Test() {
+							// super();
+						}
+				}
+
+ 단일상속(extends)      class - class, interface-interface
+ 다중구현(implements)  class - interface
+
+ override : 재정의 -> 부모 클래스가 가지고 있는 메소드를, 내가 가져다 그냥 쓰는게 아니라 내맘대로 바꿔서 //부모가 만들어준 메소드 형태 그대로!!
+
+- 다형성
+
+
+
+abstract class(abstract method)  : 추상클래스 // 객체 생성 불가 -> 자식클래스가 반드시 구현
+
+interface : 상수(final) 및 모든 메서드가 추상메서드, 기본적으로 public 제한자를 가진다. 
+
+sealed : 상속 제한  permits …
+		-> 상속받은 자식 클래스는 [sealed,non-sealed, final] 
+
+nested 
+
+
+
+Day11 9월 3일 =========================================================
+
+     class A                     : 일반 클래스. 객체 생성 + 상속
+
+     abstract class A       : 추상 클래스, 객체 생성불가능 + 상속 + 후손클래스를 통해 완성(자식이 구현) 
+
+     sealed class A         : 봉인 클래스, 객체생성 + 상속제한 + 허용된 자식만
+     
+     non-sealed class A  : 객체생성 + 상속 + 상속제한해제 
+     
+     final class A             : 객체생성 + 상속종료
+
+     sealed abstract class A : 객체생성 불가능 + 상속제한 + 허용된 자식을 통해서만 완성
+
+
+ => 상속으로 구조를 확장 -> 오버라이딩으로 기능을 재정의 -> 추상클래스와 인터페이스로 공통구조, 계획설계 -> 동적바인딩으로 실객체 실행
+
+	=>  sealed 계층을 활용해서 타입 처리 및 상속 구조를 명확하게 설계
+
+
+Day11 9월 3일 ===========================================================
+
+1. 추상클래스(abstract_공통 클래스 중심)와 인터페이스(interface_기능계약 + 공통속성값 중심)의 역할과 차이를 이해할수 있다.
+	추상클래스(Abstract Class) : 필드 상태와 공통 로직을 공유하는 단일 상속 기반, 미완성클래스
+	인터페이스(Interface) : 규약정의, default(재정의가능 = 기본연산 메소드), static, private 메소드로 내부 공통 로직을 캡슐화할수 있다.
+
+2. 추상클래스와 인터페이스를 할용하여 공통기능과 규칙을 설계할수 있다
+	= 데이터 변경이 불가능한 불변 데이터 객체는 Record로 선언하고, 인터페이스를 구현하는 로직을 설계
+
+3. 다형성의 개념을 이해하고 부모타입으로 자식 객체를 다룰 수 있다.
+  => 하나의 상위 타입으로 여러 하위 객체를 참조하는 것
+  => 부모타입 변수에 자식의 객체를 담아 사용하는 것 _ 단일부모 타입으로 여러 자식 객체를 다룬다.
+
+4. 다형성을 활용하여 메소드 오버라이딩과 동적 바이딩을 구현 할수 있다
+	- 선조의 구현 메소드를 재정의
+	- 선조의 추상 메소드를 재정의
+
+5. 정적바인딩과 동적바인딩을 구현하고 활용, 비교 설명할수 있다.
+
+	정적바인딩 : 컴파일시 결정 (static, final, private)
+	동적바인딩 : 실행시 결정(오버라아딩 메소드 등)     => Runtime에 실제 객체 타입의 오버라이딩 메소드 호출
+
+
+—————————————————————————————————
+java = 객체지향언어, 플릿폼에 독립적, 크로스플랫폼
+
+type 변수 = 값 
+- 기본 :  객체생성없이 바로 사용 가능
+- 참조 :  주소값을 가지고 있는 타입
+
+class : 속성 + 기능 사용자 정의 자료형
+
+mrthod : 접근제한자 / static / 리턴타입 / 이름(매개변수) {}
+
+접근제한자
+public          제한X
+protected    상속시
+private        동일 클래스내
+(dafult)
+ 
+statments(구문)
+- condition(조건) : if / swtitch  
+- loof(제어) : while do~ while / for
+
+break; : 가장가까운 조건문 탈출
+continue; :  이후 명령을 실행하지않고 다음 반복으로
+return;  : 값을 반환하고 메서드 종료
+
+class
+
+class
+abstract
+sealed
+non-sealed
+final
+nested
+
+inrerface 
+
+inheritance(상속)
+abstract(추상화) : 여러 기능을 하나로 묶어 관리
+polymophism(다형성) : 하나의 상위타입으로 여러 객체를 참조하는것
+encapsulation(캡슐화) : 정보은닉, 값 변경 제한
+
+Array : 동일 타입의 데이터를 하나로 묶어 인덱스로 관리
+
+
+18시 50분까지 제출(java00_test_이름)
+
+
+
+Day12  9월4일 ===============================================
+
+1. 인터페이스의 default static private 메서드의 역할과 차이를 이해하고 활용할수 있다,
+- default: 구현클래스에 기본기능 제공, 재정의 가능
+- static : 인터페이스 자체에 소속
+- private : 인터페이스 내부 공통 로직에 사용
+
+2. 업캐스팅과 다운캐스팅을 이해하고 객체의 타입을 판별할 수 있다.
+	- 업캐스팅 :      하위타입 객체를 상위타입 객체로 참조            Object obj = “JAVA”;
+	- 다운캐스팅 :   상위타입 참조를 하위타입으로 변환후 참조      String str = (String)obj;
+
+3. istanceof 타입 패턴을 활용하여 타입 검사와 형변환을 간결하게 구현하고, 
+pattern Matching for switch를 활용하여 객체의 실제 타입에 따라 기능을 분기할수 있다.
+	- istanceof : 타입판별_ 객체가 특정타입으로 사용가능한지 확인    s instanceof String
+	- Type Pattern : 타입판별 + 패턴변수 선언_ s instanceof String str
+	- pattern Matching for switch : 객체 타입에 따라 분기 후 명령         case String str -> 
+
+4. sealed, permits, non-sealed, final 을 이용하여 상속 계층을 제한하고 설계할수 있다.
+
+5. Object 배열을 활용하여 서로 다른 타입의 객체를 하나의 배열로 관리할수 있다.  Object[ ]
+
+
+
+Exception (예외처리)  /   Error(오류)
+- runtime exception
+- checked exception 
+
+
+Day13 9월 7일 ============================================
+1. 예외(Excrption)의 개념과 Throwable -> Exception -> RuntimeException 의 상속 구조를 이해하고 설명할 수 있다.
+
+2. Checked Exceptio과 Unchecked Exception의 차이를 이해하고 구분할 수 있다.
+
+3. try-catch-finally와 Multi-Catch를 활용하여 프로그램 실행 중 발생하는 예외를 처리할 수 있다.
+
+4. {throw와 throws} 의 차이를 이해하고, 예외를 직접 발생시키거나 호출한 메서드로 위임할 수 있다.
+
+5. {사용자 정의 예외 와 tyr-with-resouces, Auto-Closeable을 활용하여 예외 및 자원을 안전하게 처리할 수 있다.
+	Object.finalize()  - JDK25+  사용되지 X    /   java.lang.Auto-Closeable,  java.io.Closeable = close()
+	객체를 명시로 소멸 시키는 메서드 close();  -  try~ finally{ 명시 }  , try-with`resouces에 객체를 선언하면 자동으로 close()가 호출되어 리소스 해제 
+
+
+Day14 9월 8일 ==============================
+
+1. 컬렉션 프레임워크(Collection Framework)의 개념과 필요성을 이해하고 배열과의 차이를 설명할 수 있다.
+
+2. List / Set / Map 컬렉션의 특징과 사용 목적을 이해할 수 있다.
+
+3. ArrayList, Hashet, HashMap의 기본 사용법을 이해하고 데이터를 저장,조회할수 있다.
+
+4. 반복문을 활용하여 iteration하고, 컬렉션을 활용하여 객체 데이터를 효율적으로 관리하는 구조를 구현할 수 있다.
+
+5. 컬렉션과 java.util클래스를 활용하여 객체 데이터를 효율적으로 관리하는 구조를 구현할 수 있다.
+
+====================\
+java 객체지향언어, 플랫폼에 독립적, 크로스 플랫폼
+
+class - 상속 + 기능 
+		new constructor();
+OOP
+상속 추상화 다형성 캡슐화
+condition(조건) loop(반복)
+if else  switch for foreach while do while
+error(에러) - jvm 이나 시스템 수준에서 발생하는 심각한 문제
+exception(예외)  - 프로그램의 비정상적인 종료를 코드로 예방
+- cheked - 컴파일 시점에서 발생되는 예외
+- non-checked -실행시 발생되는 예외
+try catch finally
+try (???)
+
+array - 같은 타입을 하나로 묶어 인덱스로 관리  -> 고정 길이!
+
+Collection
+List (index)- 중복값, null 허용
+Set(value) - 중복 불가 null한번허용
+Map  {key : value} - key 중복, null불가, value 중복, null가능
+
+Day15 9월 9일 ==================================
+
+1. List / Set / Map CRUD 방식을 이해하고 설명할 수 있다.
+
+2. Queue의 Deque의 특징을 이해하고 FIFO 및 LIFO 구조를 구현할 수 있다.
+
+3. LinkedHashSet, TreeSet, LinkedHashMap, TreeMap의 순서 유지 및 정렬특성을 설명하고 활용할 수 있다.
+
+4. Comoarable과 Compatator의 차이를 이해하고 {사용자 정의 객체에 자연 정렬과 사용자 지정 정렬}을 적용할 수 있다
+
+5. Collection 유틸리티 클래스와 JDK 25의 순서 기반 컬렉션 메서드를 활용하여 데이터를 정렬, 검색, 역순 처리할 수 있다.
+
+
+Day16 9월 10일 ===============================
+
+1. 선언된 추상, 클래스 익명클래스 활용해서 코드를 단인활 및 일회성을 구현할수 있다.
+
+2. 익명클래스와 함수형 인터페이스의 차이를 설명하고 활용할 수 있다.
+
+3. [함수형 인터페이스와 람다 표현식]의 관계를 설명하고 람다 표현식의 매개변수와 반환값 형식을 구분하여 작성할 수 있다.
+
+4. 메서드 참조와 java.util.function의 표준 함수형 인터페이스를 활용할 수 있다.
+
+Day17 9월 11일 =========================================
+
+1. Stream API의 개념과 필요성을 이해하고 컬렉션 기반 데이터 처리 방식의 특징을 설명할 수 있다.
+
+2. 컬렉션(List,Set,Map)을 Stream소스(Source)로 변환하고 람다 표현식(실무중점 Comparator,forEach,filter/map,Optional 등)을 적용할 수 있다.
+
+3. 함수형 인터페이스를 인자(Parameter)로 전달하여 Stream API의 중간 연산(filter, map등)을 구성할 수 있다.
+
+4. 최종 연산(forEach, collst 등)을 활용하여 처리 결과를 도출하고, Collectors.toList(), groupingBy() = jdk25+ 등 고급 수집 연산을 활용할수 있다
+
+5. 컬렉션 + 람다 + Stream API = { 소스_Stream -> 중간 연산 -> 최종 연산 } 흐름의 함수형 데이터 처리 구조를 구현할 수 있다.
+
+
+Day18 9월 14일 ===========================================
+
+1. 자바의 기본 정렬 알고리즘을 탐색하고, 입출력(I/O)의 개념을 이해하고 프로그램에서 데이터 흐름(읽기/쓰기)을 설명할 수 있다.
+
+2. java.io 패키지를 활용하여 파일 읽기/쓰기(InprtStream, Reader, Writer)를 구혀할 수 있다.
+	- 스트림기반 + 순차이동
+	- 성능개선, 가용성, 데이터량 -> 버퍼 스트림 I/O
+
+3. 바이트 스트림과 문자 스티림, 객체 단위 차이를 이해하고 파일 유형에 맞게 선택할 수 있다.
+	-  byte 단위 : Files.nerOutputStream(), Files.nerInputStream()
+	- 문자열 단위_문자인코딩 ㅣ write(), writeString(), Files.readAllLines()  - List<String>
+	- 객체 단위 : ObjtectOUtStream() + Files.newOutputStream(), ObjecinputStream()+ Files.newInputStream()
+
+4. java.nio / MIO.2(Path, Files)를 활용하여 파일 및 디렉토리 (생성, 조회, 읽기, 쓰기) 처리할수 있다
+
+======================
+
+Error : jvm / 시스템단계에서 발생한 문제 -> 사용자가 처리할수 없는 오류(로직으로 처리불가)
+Exception : 로직단계에서 처리 가능한 문제
+	- RunTimeException : 실행시 알수 있는 문제
+ 	- CheckedException : Compile 단계에서 알수 있는 문제
+
+Array  : 동일 타입의 자료를 하나로 묶어 인덱스로 관리, 크기가 고정
+ 
+Collection : 데이터를 저장하고 관리 - 크기변경가능
+- List : index
+- Set : value
+- Map : key:value -> Map.entry
+
+generics
+T
+T extends U
+? 
+? extends T
+? super T
+
+@FunctuinalInterface : 함수형인터페이스 , abstract method를 하나만 가질수 있음
+
+lambda expression : 실행한 동작을 하나의 값처럼 전달하기 위한 간결한 표현식
+
+Stream pipeline (이전 단계의 결과가 다음 단계의 입력으로 전달) -> data 가공
+- intermediate operation (중간연산) 
+- ternumal operation (최종연산)
+
+* lazy evaluation(지연)- 최종연산 전에는 지연연산 가능
+
+
+day19 9월 15일 ===================================================
+
+1. Path와 Paths의 개념을 이해하고 파일 및 디렉터리의 경로를 생성 결합 변환하여 활용할수 있다.
+
+2. Files 클래스를 활용하여 파일과 디렉터리의 생성 복사 이동 삭제 밒 기본속성 조회를 구현할 수 있다.
+
+3. BufferedInputStream / BufferedOuputStream, BufferedReader, BufferedWrite를 활용하여 버퍼기반 입출력의 구조와 성능 개선 원리를 이해하고 구현할수 있다.
+
+4. NIO Channel과 Buffer의 개념을 이해하고 FileChannel ByteBuffer를 활용하여 파일 데이터를 읽고 쓸수 있다.
+
+5. 기존 Stream 기반 I/O와 NIO의 Channel + Buffer 기반 처리 방식의 차이를 이해하고 데이터 처리 목적에 따라 적절한 입출력 방식을 선택할 수 있다.
+	Stream = 순차적인 데이터 흐름  | Buffer = 데이터를 모아서 효율적으로 처리  |  Channel = Buffer를 매개로 양방향 데이터 전송 
+
+Day20  9월 16일 =====================================================
+
+ 1. files.list()를 활용하여 지정한 디렉터리의 파일과 하위 디렉터리 목록을 조회하고 처리할 수 있다.
+
+2. files.walk()를 활용하여 하위 티렉토리를 재귀적으로 탐색하고, 확장자,파일,크기 등의 조건으로 파일을 검색할 수 있다.
+
+3. Serializable과 ObjectOutputStream을 활용하여 객체의 상태를 파일에 직렬화하여 저장할 수 있다.
+
+4. ObjectInputStream을 활용하여 파일에 저장된 객체를 역직렬화하고 원래 객체 상태로 복원할 수 있다.
+
+
+Day21 9월 17일 ==================================
+
+1. 람다식과 Strream API를 활용하여 Files.lines(), Files.list(), Files.walk()의 반환 데이터를 필터링, 변환 처리할수 있다
+
+2. 람다식, 익명클래스,FilesVistor / SimpleFileVistor를 활용하여 파일 시스템을 탐색할 수 있다.
+
+3. Path와 Files의 주요 메소드를 활용하여 파일과 디렉터리의 생성,조회,복사,이동,삭재(CRUD)작업을 구현할 수 있다.
+
+4. 스레드와 프로세스의 개념과 멀티태스킹, 멀티 스레드를 이해하고 차이를 설명할 수 있다.
+
+Day22 9월 18일 ====================================
+
+1. 스레드와 프로세스의 개념을 이해하고 차이를 설명할수 있다
+
+2. thread의 개념과 생명주기를 이해하고 Thread 클래스와 Runnable 인터페이스를 활용하여 멀티스레드 프로그램을 구현할수 있다.
+
+3. 동시성(Concurency) 동기화(Synchronazation) 개념을 이해하고 여러 스레드가 공유 자원에 접근할 때 발생하는 문제를 설명할수 있다.
+
+4. 가상 스레드(Virtual Thread)의 개념과 동작 구조를 이해하고 기존 플랫폼 스레드(Platform Thread)와의 차이를 설명할 수 있다.
+
+5. Thread.ofVirtual() 및 가상 스레드 기반 실행 방식을 활용하여 다수의 동시 작업을 처리하는 프로그램을 구현할 수 있다.
+
+	<Thread에서 사용되는 용어>
+경쟁         : 여러 스레드가 공유 자원에 동시에 접근하는 상태      
+경쟁 상태  : 실행 순서에 따라 결과가 달라지는 오류
+임계 영역  : 공유자원을 읽거나 변경하는 코드 영역
+동기화      : 임계 영역에 동시 접근을 제정하는 방법
+교착 상태  : 여러 스레드가 서로의 자원을 기다리며 멈추는 별도의 문제 상황
+* 경쟁은 상황이고 경쟁 상태는 그 상황에서 발생되는 오류를 말한다.
+
+<< 주요 스레드 클래스 종류 선택 >>   JDK21+    JVM, CG, Thread 변경  = 동시성
+		   - Thread 클래스와 Runnable 인터페이스  : 소규모 -> 개발자가 수동 코드 작성
+		   - ThreadPool   -> 객체를 수동으로 생성 관리  notify()  notifyAll()  wait()
+
+JDK21+     - Virtual Thread, Platform Thread	    : 대규모
+		   - ExecutorService  -> 자동관리
+ 
+<< 개발시 선택기준 >>
+	웹서버, API서버, 대규모 I/O처리 -> Virtual Thread
+	다양하고 무거운 연산작업, 백그라운드 배치처리, 구버전  -> ExecutorService
+
+Day23 9월 21일 =====================================
+
+1. 네트워크 통신의 기본 개념을 이해하고 IP주소 Port, Socket의 역할과 관계를 설명할 수 있다.
+
+2. InetAdress, InetSocketAddress, Networkinterface를 활용하여 호트스와 네트워크 인터페이스 정보를 조회할수 있다.
+
+3. URI와 URL의 차이를 이해하고 URI의 Scheme, Host, Port, Quey, Fagment를 구분할 수 있다.
+
+4. DatagramSocket, Socket 및 NIO채널을 활용하여 TCP통신과 채널 기반 비동기 통신의 동작 방식을 설명하고 구현할 수 있다.
+	= DatagramSocket : UDP 통신을 위한 데이터 송수신 창구 역할    DatagramSocket(int port, InetAdress laddr)
+
+	= DatagramPacket : 보낼 데이터(바이트)와 상대방의 목적지 주소(InetAddress, Port)가 있는 고지서 등의 역할
+									DatagramPacket(byte[] buf, int offset, int length, InetAddress address, int port)	
+
+
+Day24 9월 22일 ~ Day25 9월 23일 ==================================================
+
+*TCP통신 : 신뢰성 연결 확인 = 연결수립 = Three-way Handshake = SYN + ACK = 연결형 프로토콜 Connection-oriented
+
+1. ServerSocket, Socket NIO 채널을 활용하여 TCP통싱과 채널 기반 비동기 통신의 동작 방식을 설명하고 구현할 수 있다.
+	 case 1 : ServerSocket, Socket TCP통신 => ServerSocket은 특정 포트에서 클라이언트 접속을 대기하고, 연결이 수립되면 Socket객체를 리턴해서 실제 통신을 수행한다.
+
+		=> Three-way Handshake  : SYN:Synchronize(동기화)와 ACK:Acknowledgment(승인/확인)
+			1단계  SYN : 클라이언트 -> 서버 (클라이언트가 서버에게 연결 요청 메시지를 보낸다)
+			2단계  SYN + ACK  : 서버 -> 클라이언트 (클라이언트가 요청 수락(ACK)과 함께 동시에 서버도 클라이언트에게 연결을 요청하는 SYN을 보낸다)
+			3단계  ACK : 클라이언트 -> 서버 ( 클라이언트가 응답 확인 신호(ACK)를 서버에 보낸다. Connection되서 데이터 전송가능)
+
+	case 2: : NIO채널 => Buffer가 도입되어 Non-Blocking구조 
+
+2. 데이터베이스의 3단계 스키마와 DBMS의 처리과정을 구분할 수 있다.
+
+3. { ER 모델의 엔티티,속성,관계 } 를 식별하고 관계형 테이블로 변환할 수 있다.
+
+4. 기본키와 외래키를 활용하여 { 테이블 간 관계를 설정 }할 수 있다.
+
+5. 데이터 무결성과 정규화를 고려하여 { 관계형 데이터베이스 }를 설계할 수 있다. => RDBMS 개념확인!
+
+
+
+=============
+
+ information_schema : db meta정보(table, column, index ..)
+ mysql              : server 설정, user 동작
+ performance_schema : server 내부동작 모니터링
+ sys       			 : performance_schma 기반의 view, procedure
+
+
+SQL : Structured Query language
+- DDL : Data Definition      : table 생성 / 변경 / 삭제 등
+- DML : Data Mainpulation   : 데이터 검색 / 삽입 / 수정 / 삭제
+- DCL : Data control: 접근권한 / 트랙젝션 -> TCL(Transaction Control Language)
+
+Day26 9월 28일 ========================================================
+
+1. SQL 학습흐름을 이해하고 식별자, 데이터 타입과 구문을 이해하고 설명할 수 있다.
+mysql> show databases;  내부 시스템 스키마 확인
+       
+ information_schema  : 메타 데이터(데이터 베이스의 구조정보), 테이블, 컬럼, 타입, 권한 등의 구조 조회
+ sys 						: performance_schema + information_schema(버전별 상이) 의 정보를 성능 데이터 가공 및 요약
+ mysql               : 시스템 설정 및 보안 데이터 저장, 사용자 계정, 비밀번호, 권한, 전역설정 처리
+ performance_schema  : 성능 모니터링                
+
+
+2. SELECT의 WHERE ・ ORDER BY ・ LIMIT와 함수 ・ CASE로  원하는 데이터를 조회할 수 있다.
+
+3. INSERT ・ UPDATE ・ DELETE와 트랙잭션(COMMIT / ROLLBAC)으로 데이터를 안전하게 변경할 수 있다.
+
+4. GROUP BY ・ HAVING과 집계 함수로 통계를 낼 수 있다.
+
+5. INNER ・ LEFT ・ SELF 등 조인으로 여러 테이블을 연결해 조회하고 서브쿼리(스칼라 ・ IN ・ EXISTS ・ 상관 ・인라인 뷰)와 UNION을 목적에 맞게 쓸 수 있다.
+
+===============================================
+사내 조직, 고객, 상품, 주문 및 주문 상세 내역을 관리하는 ERD
+1) 주요 테이블 구조  확인
+departments(부서)
+	- dept-id(PK) : 부서번호
+	- dept-name(UQ) : 부서명(중복불가)
+	- location : 부서위치
+  
+2) 테이블 간의 관계
+2-1. departments : employees (소속, 1:N, 비식별)
+	1개의 부서에 여러명의 사원이 소속될수 있고, 사원은 하나의 부서에 속한다.
+	부서가 없어도 사원의 데이터 자체는 독립적으로 존재할 수 있다.
+
+2-2. employees  : employees(관리, 1:N, 자기참조)
+	menager_id를 통해 사원이 다른 사원(관리자)를 지칭하는 자기참조관계
+	한명의 관리자는 여러명의 사원이 있을수 있다.
+
+2-3. customers   : orders (주문, 1:N, 비식별)
+2-4. employees  : orders (담당, 1:N, 비식별)
+2-5. orders  :  order_items (포함, 1:N, 식별)
+	실선 = 식별관계
+	부모 orders의 PK가 자식 order_items의 PK의 일부로 포함되어 있다.
+	하나의 주문에는 여러개의 주문상세항목이 포함될 수 있다.
+
+2-6. products : oreder_items(주문됨, 1:N, 식별)
+
+3) ERD 리딩 문장
+3-1. 조직 사원관리 : 하나의 부서에는 여러명의 사원이 소속될수 있고 사원은 부서에 소속되지 않더라도 독립적으로 존재할수 있다.
+				* 사원테이블 내의 menager_id를 통해 한명의 관리자는 여러명의 사원이 있는 자기참조관계이다.
+
+3-2. 고객 주문 상품거래 : 한명의 고객이 여러번의 주문을 생성할 수 있고(1:N, 비식별) 각각의 주문을 특정사원에 의해 담당되어 관리된다.
+					* [주문과 상품 N:M 관계 해소명명]
+					주문과 상품의 다대다 관계를 풀기 위해 중간에 교차 테이블인 order_items이 존재한다.
+					주문과 상품은 각각  order_items 1:N 식별관계를 가지고, order_items는 2개 테이블의 기본키를 복합키로 가져오고
+					수량, 단가 정보를 함께 관리한다.
+	
+DB(DataBase) : data 저장소, data들의 집합
+
+data
+- 정형 : 표로 정규화 시킬수 있는 데이터(=행과 열로 표현)
+- 반정형 : {key: value} -> json
+- 비정형 : 그 외 모든 데이터(구조없음, 영상, 이미지, 음성 등)
+
+RDBMS -> 정형 데이터를 가지고 “관계성”으로 저장/관리 하는 데이터베이스 S/W
+
+SQL(Structured Query Language) : DataBase Server에 data/schma에 대한 관리(CRUD)를 요청할수 있는 문법
+- DDL : 데이터 정의언어 create alter drop
+- DML : 데이터 조작어 select(DQL) insert update delete
+- DCL : 데이터 제어어 grant revoke / (TCL) : commit rollback
+
+Transaction : Atomicity(원자성), Consistance(일관성) Isolation(격리성) Durability(지속성)
+
+constraint
+- default
+- unique
+- check
+- foreign key
+- primary key
+- not null
+
+Day27 9월 29일 =========================================================
+
+1. JOIN 및 서브쿼리 개념과 필요성을 이해하고 테이블 간 관계(Relationship)를 기반으로 데이터 결합 목적을 설명할 수 있다.
+
+2. 윈도우 함수(Window Function)(ROW_NUMBER, RANK, DENSE_RANK, SUM() ONER)를 활용하여 그룹 내 분석 및 순위 처리를 구현할 수 있다.
+
+3. 집합 연산(Set Operator)의 개념을 이해하고 여러 SELECT결과를 하나의 결과 집합으로 결합할 수 있다.
+
+- JOIN : {다중 테이블을 연결 = 관계 기반 데이터 결합}해서 From 뒤에 키워드를 나열해서 조건물을 수행하면 {가로 컬럼 확장}후 리턴 / 여러 테이블의 데이터를 리턴 = 최적화
+
+- SET : {조건 = 여러개의 SELECT} 결합의 결과가 세로로 병합한 행을 리턴 / 각 리턴되는 병합 컬럼의 필드 개수와 타입이 같아야 한다. / 관계기반 데이터 결합과 관계없다.
+
+- Subquery : 조건을 만들기 위해 내부에서 값을 계산 / 중첩쿼리 / 단일컬럼, 다중컬럼, 다중행 / 특정값과 비교할 떄 성능이 느리다
+
+Day28 9월 30일 ==============================================================
+
+1. with as(CTE) 와 재귀 CTE로 복잡한 쿼리를 나누고 계층 데이터를 조회할 수 있다.
+
+2. View를 만들어 복잡한 조회를 재사용하고 컬럼 노출을 제한할 수 있다.
+
+3. 인덱스의 원리를 이해하고, 조건에 맞는 인덱스를 설계할 수 있다.
+
+4. EXPLAIN으로 실행 계획을 읽고 느린 쿼리를 개선할 수 있다.
+
+Day29 10월 1일 ===========================================================
+1. 저장 프로시저(stored Procedure)의 개념과 구조를 이해하고 CRATE PROCEDURE, CALL을 활용하여 반복적인 SQL 로직을 구현할 수 있다.
+ => CALL 로 단독 실행하며, OUT, IN, INOUT 매개변수로 지정하고 트랜젝션 제어가 가능하다.
+
+2. 프로시저의 IN / OUT / INOUT 매개변수를 활용하여 입력값을 전달하고 처리 결과를 반환할 수 있다.
+
+3. 사용자 정의 함수(Function)의 개념을 이해하고 CREATE FUCTION과 RETURN을 활용하여 결과값을 반환하는 함수를 구현할 수 있다.
+
+4. Procedure와 Fuction의 차이를 이해하고 처리 목적과 반환 방식에 따라 적절한 데이터베이스 객체를 선택하여 활용할 수 있다.
+
+5. Trigger의 개념과 BEFORE / AFTER, INSERT / UPDATE / DELETE 이벤트 구조를 이해하고 {데이터 변경 시 자동으로 실행} 되는 로직을 구현할 수 있다
+
+mysql> delimiter //
+
+mysql> CREATE PROCEDURE citycount (IN country CHAR(3), OUT cities INT)  — IN 호출시 값을 받아 OUT으로 리턴
+       BEGIN
+         SELECT COUNT(*) INTO cities    — 3. cities = COUNT(*)  OUT변수에 대입해서 리턴된다
+		FROM world.city			— 1. city 테이블
+         WHERE CountryCode = country;    — 2. 입력받은 코드를 대입해서 비교  CountryCode = ‘JPN’
+       END//
+
+mysql> delimiter ;
+
+mysql> CALL citycount('JPN', @cities); -- cities in Japan
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT @cities;
+
+===================================
+
+mysql> CREATE FUNCTION hello (s CHAR(20))
+    ->   RETURNS CHAR(50) DETERMINISTIC = 고정값 리턴 | NOT DETERMINISTIC = 변동값
+    ->   RETURN CONCAT('Hello, ',s,'!');
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT hello('world');
++----------------+
+| hello('world') |
++----------------+
+| Hello, world!  |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SET @MY_RES = hello('world');
+mysql> select @MY_RES;
+
+
+데이터베이스는 현재 함수가 안전한지 체크를 서버입장에서한다( 다른 서버로 함수를 복제했을때 똑같이 재현되는지 체크)
+
+
+Day30 10월 02일 =======================================================
+
+1. JDBC의 구조와 7단계 흐름을 이해하고 MySQL Connector/J로 데이터베이스를 연결할 수 있다.
+	LIB import -> 드라이버로드 -> 커넥션연결 -> {명령객체인 Statement 생성 = MYSQL>_ } -> SQL 전송 및 실행 -> 결과받기(ResultSet, Integer) -> 리소스 해제및 반납(close)
+
+2. PreparedStatement로 {SQL을 안전하게 실행 = SQL injection 보안 취약점을 예방}하고    ResultSet을 Java객체로 바꿀수 있다.
+		CallableStatement : 프로시저 사용자함수 호출
+		PreparedStatement : ? 값을 바인딩
+		
+3. commit, rollback으로 여러 SQL을 하나의 트랜잭션(ACID)으로 처리할 수 있다.
+
+4. 사용자 JDBCTemplate으로 연결, 자원 반납, 트랜잭션 코드를 공통화 = 공용 = static 할 수 있다.
+	JDBCTemplate = C&C + TCL 
+
+5. VO(Value Object = ReadOnly), DTO(Date Transfer Object), DAO(Data Access Object = SQL CRUD) Service, Controller, View로 나눈 MVC 구조를 활용할수 있다.
+	DTO(Data Transfer Object) => 계층간의 데이터 전달   View  <-> Controller <-> Service
+
+
+
+Day32 10월 7일 ===========================================================
+
+1. front-end의 역할과 HTML, CSS, JavaScript의 구조를 이해하고 웹 어플리케이션의 전체 흐름과 [클라이언트 브라우저,서버 간] HTTP 통신 과정을 설명할 수 있다.
+		Html5 =   HTML + CSS + JavaScript
+			text.html + style.css + event.js
+		<!DCOTYPE html> = v8
+		
+			:   규칙
+		client [브라우저:v8, http:   ]  <—————————[ ip:port ] ————————> Server	
+						HttpRequest[요청]_ 정보			
+						HttpResponse [응답]_ 정보
+
+[case 1]
+js엔진 : JS코드 -> 기계어 -> 실행 | 메모리관리, 가비지컬렉터, 컴파일러   [v8]
+Web Server : 정적 컨텐츠 FE (html css 이미지 등) 를 클라이언트에게 전달 | HTTP 연동  = HttpRequest + HttpResponse [Nginx, Apache, IIS 등]
+Web application Server : 동적컨텐츠 BE (비즈, dao조회 | 게시판, 회원가입 등) [ Tomcat(java), Node.js/Express(js), Gunicom(python) ]
+ * FE( Web Server_Nginx) + BE (WAS_Tomcat(java) | Express)  = 최근 구조 !!! 정적파일은 웹서버가 처리하고 동적파일은 WAS로 넘긴다 
+
+[case 2]
+web application : 진입점을 가지고 하나이상의 모듈로 실행되는 exe 단위
+	Context : 프로젝트 실행시 url에 지정된 메인경로 = 하나의 application 여러개의 context를 가진다  http://127.0.0.1:5500/Test/    Test라는 context
+	Session : 클라이언트가 접속했을때 생성되는 객체이고 서버가 생성한다.
+	Request : 페이지를 요청할때 생성
+	Page      : 단일 웹 페이지
+
+
+2. MEAN, MERN Stack={기술조합} 의 구성과 역할을 이하하고 React, Node, Experss, Spring Boot 데이터 비이스를 활용한 Full-Stack 개발 구조를 설명할 수 있다.
+MEAN = MongoDB + Express_Http요청 + Angular(구글: 브라우저를 통해 사용자 상호작용 | 라우터내장) + Node.js(v8을 내장한 엔진)   	 : 대용량 아키텍쳐
+MENR = MongoDB + Express + React(브라우저를 통해 사용자 상호작용: UI lib  .js / .jsx | 외부라우터조합)  + Node.js(v8을 내장한 엔진 | 서버에서 js 실행하는 환경)  	    : 소규모
+
+ * MERN으로 회원가입을 구현하려면 React가 입력화면을 제공 -> Node.js에서 실행되는 Express가 가입요청을 처리 -> mongoDB가 회원정보 저장
+
+
+[요즘 채용 공고 기준]
+*React + Node
+Next.js_MSA + Node
+Spring + React[*}
+
+1) React, Sring Boot, MySQL / PostgreSQL
+3) React, Node.js, MongoDB
+3) DB : PostgreSQL, {MySQL, MongoDB }, Redis
+	www.postgresql.org/docs/
+
+3. HTML의 기본 구조와 텍스트 링크 이미지 목록 테이블 등의 주요 태그를 활용하여 웹 페이지를 구성할 수 있다.
+	문서기본			<html> <head> <body>
+	정보				<title> <meta> <link> <style> <script>
+	시멘틱 태그		
+	제목, 문단		<h1> ~ <h6> <p>
+	텍스트의미 태그	<i> <b> <strong> <u> <em> <mark> <small> <sup>
+	줄바꿈, 주제		<br> <hr> 
+	범용 그룹	= 블록	<div> <span> 
+	링크				<a> 
+	목록				<ul> <ol> <li>    |    설명목록  <dl> <dt> <dd>
+	이미지			<img> <picture> <figure> <figcaption>
+	표				<table> <th> <tr> <td><thead> <tbody> <tfoot>
+	입력-폼 태그
+	미디어			<audio> <video> <source> <track>  등
+
+	* 시작 + 종료 태그가 명시되어야하는 태그 : </p> </div>
+	* 종료 태그가 없는 태그 : <img> <br> <hr> <input> <meta> <link>
+
+
+
+
+4. 시멘틱 태그(header, nav, section, article, aside, footer) 를 활용하여 의미있는 웹 문서 구조를 설계할 수 있다.
+	<!DOCTYPE html>
+header : 로고, 제목, 소개문구 | <article><header/></article>
+nav : 메뉴, 목차, 페이지이동 링크 | 하나의 페이지에 하나만 선언
+section : 주제별로 묶인 영역 | 일반적으로 제목과 함께 사용
+article : 독립적인 컨텐츠, 뉴스기사, 블로그 글, 게시글 | 단독 내용 지정
+aside : 본문의 보조 컨텐츠, 광고, 관련글, 부가설명 등
+footer : 페이지 영역정보, 저작권, 연락처, 작성자 정보 |   <article><footer/></article>
+detatil : 펼치고 접을수 있는 추가 정보태그 | summaty 태그와 함께 사용
+
+* <section> 주제별 묶음, <article> 독립적인 콘텐츠 이다!
+
+중첩 사용 규칙
+	1) <header/><footer/>는 중첩으로 사용 불가
+	2) <main/>은 다른 태그의 이너로 사용 불가
+	3) 문단 태크 <P>태그안에 secion, article, div 선언 불가
+	4) <a> 태그 중첩 사용불가
+
+
+
+5. CSS 선택자와 속성, Flexbox,Grid를 활용하여 웹 페이지의 스타일,배치,정렬을 구현할 수 있다.
+
+
+Day33 10월 08일 =======================================================
+
+1. CSS의 기본 문법과 선택자, 주요 속성을 이해하고 HTML 요소에 스타일을 적용할 수 있다.
+
+2. CSS 박스 모델과 여백(margin, padding), 테두리(border)를 활용하여 요소의 크기와 간격을 조절할 수 있다.
+
+3. flexbox, grid를 활용하여 웹 페이지의 레이아웃과 요소의 배치, 정렬을 구현할 수 있다.
+
+4. form, input, label, select, textarea, button 태그로 입력 폼을 구성하고 CSS를 적용하여 디자인할 수 있다.
+
+[ CSS 핵심 속성 ]
+1) 기본 구조 : 선택자{ 속성명 : 속성값; }
+2) 선택자(Selectors) : 기본선택자, 조합관계선택자, 상태 및 가상클라스
+
+				- 기본선택자
+				     요소_태그명직접지정 | 클래스_중복사용가능 | 아이디_페이지의유일성 | 전체선택자 *  => p[ }  |  .className{ }  |  #idName{ } 
+
+				- 조합관계 선택자
+				     자손  |  자식   |   그룹  => 
+										 .card p  	    : (. card 내부의 모든 후손 p 선택)
+										 .box > p     : (.box 의 직계자식 p 선택) 
+										  h3, p         : 콤마로 묶어서 동시 적용
+
+				- 상태 및 가상 클래스
+				    상태가상 클래스( :이벤트)  => :hover(마우스오버),  :nth-child(n),  :checked, :disabled
+				        가상 요소( :: ) =>  ::before,   ::after (content 요소 필수)
+
+3) 박스 모델 & 배치  box-sizing  | display   =>  *{box-sizing: border-box; }  패딩, 테두리 계산 등  |  block, inline, inline-block 요소성격에 따라 배치 제어
+
+4) 레이아웃    Flexbox(1차원)   |  Grid(2차원) => display: flex;  |  display: grid; 
+
+5) 위치 및 반응형  position  |  @media  => 요소위치 밒 고정제어  |  화면 크기별 스타일 분기
+
+	position  자기자신, 조상, 부모
+		- 상대위치    : relative   : 자기자신의 원래 있던 자리(기준점) _ 본래위치 기준으로 할때 top.left만큼 공간 이동
+		- 절대위치   :  absolute : 가장 가까운 위치의 조상 요소 
+		- 화면고정   : fixed	       : viewprot 웹브라우저 스크롤을 해도 고정
+		- 스크롤고정: sticky       : 스크롤되는 부모 컨테이너
+
+
+6) 접근성_form 태그 속성, 커스텀디자인, 유효성검증, 모서리그림자모델 등 
+   <label for=“id”>아이디</label>
+   <input id=“id” type=“text”>  : label과 input의 id를 for로 연결 => 웹화면에 [아이디]라는 라벨의 글자를 클릭해도 자동으로 연결된 input상자로 커서가 이동된다
+
+
+Day34 10월 12일 ==============================================
+
+	html5  = html  +  css  +  js   {  text -> 레이아웃 배치 -> 기능 + 이벤트 연동  =>  서버에 전송 + 페이지 이동 }
+	node.js + react.js = BE 로직 학습
+
+
+1. Bootstrap_{웹디자인 프레임워크}의 개념과 특징을 이해하고 CDN(Content Delivery Network) = <head><body>적용 및 라이브러리를 연동하여 웹 페이지를 적용할 수 있다.
+
+2. Bootstrap의 Grid System과 반응형 레이아웃을 이해하고 Container, Row, Col 클래스를 활용하여 화면을 구성할 수 있다.
+
+3. Bootstrap UI 컴포넌트(Navber, Card, Model, Button, Form 등)를 활용하여 사용자 인터페이스를 구현할 수 있다.
+	class=“ 대상_Component     색상|의미     사이즈|형태 “
+	  ex) btn btn-primary btn-sm
+
+	<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  	<div class="container-fluid">												_좌우 여백을 채우고 유동적 크기 지정	
+    		<a class="navbar-brand" href="#">Navbar</a>							_ 브랜드 로고나 사이트명
+
+	    화면의 메뉴를 접었다 폈다 할수 있게 만듬
+    		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+		data-bs-target="#navbarSupportedContent" 
+		aria-controls="navbarSupportedContent" 
+		aria-expanded="false" 
+		aria-label="Toggle navigation">
+
+	      <span class="navbar-toggler-icon"></span>								_버튼의 모양을 아이콘으로 표시
+    	</button>
+
+    	<div class="collapse navbar-collapse" id="navbarSupportedContent">
+      		<ul class="navbar-nav me-auto mb-2 mb-lg-0">							_네비게이션 링크를 담는 목록
+
+
+4. JavaScript의 기본 문법(변수, 자료형, 연산자, 조건문, 반복문, 함수)을 이해하고 웹 페이지의 동작 로직을 구현할 수 있다.
+
+5. JavaScript DOM(Document Object Model)과 이벤트 처리를 이해하고 Bootstrap 컴포넌트와 연동하여 동적인 웹 페이지를 구현할 수 있다.
+
+
+Day35 10월 13일 =======================================================
+
+1. DOM(Document Object Model)의 개념과 트리 구조를 이해하고 HTML문서가 JacaScript 객체로 변환되어 관리되는 원리를 설명할 수 있다.
+
+2. 브라우저 객체 모델(BOM)과 DOM의 차이를 이해하고 window, document, location, history 객체의 역할과 활용 방법을 설명할 수 있다.
+
+3. DOM 요소 선택 및 탐색 메소드(getElementById, querySelector, querySelectorAll)를 활용하여 HTML요소에 접근하고 제어할수 있다.
+
+4. DOM 요소의 속성 및 콘텐츠 변경(innerHTML, textContent, value, classList, style)을 활용하여 웹 페이지의 내용을 동적으로 수정할 수 있다.
+
+5. JavaScript 이벤트 처리(Event Handling)의 개념을 이해하고 클릭, 입력, 변경 등의 이벤트를 Bootstrap UI 컴포넌트와 연동할 수 있다.
+
+
+	[정리1]
+	node.js : 자바스크립트가 {서버환경에서 실행} 할 수 있게 해주는 엔진
+	Express.js : 엔진 위에 웹 {서버에서 실행 할 수 } 있도록 하는 프레임워크
+
+	React.js : 자바스크립트를 적용한 페이지에서 사용자가 전달한 {데이터}를 효율적으로 관리하기 위한 UI 프레임워크 = .jsx
+	Bootstrap : 웹 디자인 프레임워크 (CSS) = HTML5(html+css+js).html
+
+	[정리2]
+	Node.js : js를 런타임 _도구빌드 자동화, 백엔드 서버구축, 로컬개발환경 실행
+	Apache CouchDB : Json 형식의 (HTTP | REST API) NoSQL을 지향하는 데이터 베이스 _실시간 데이터 동기화, 오프라인 웹/모바일 데이터 저장소
+	Adobe Acrbat :  PDF를 CRUD + 서명 + 변환 해주는 프로그램 _ 전자계산 서명, PDF변환수정, 문서 포맷 변환 
+
+	[정리3]
+	JS = 경량프로세스 + 인터프린터 + 컴파일 +일급함수지원 하면서 객체지향 및 프로토타입 프로그래밍!!
+
+	JavaScript (JS) is a lightweight interpreted (or just-in-time compiled) programming language with first-class functions. 
+	
+
+	first-class functions 일급 함수 : 함수를 일반적인값(변수, 데이터)처럼 다룰수 있는 속성	
+						1) 변수에 함수 할당 : 함수표현식, =>
+							const foo = () => {console.log("foobar");};  foo(); 
+						2) 함수를 매개인자로 전달 = 콜백함수 
+						3) 함수가 또다른 함수를 리턴
+						
+
+*콜백함수 : The function that we pass as an argument to another function is called a callback function. sayHello() is a callback function.
+*고차함수 : A function that returns a function or takes other functions as arguments is called a higher-order function.
+
+* 일급함수를 사용하는 프로그램은? js, python=first-class object, java= 함수형인터페이스 + 람다, 코틀린 등 
+
+	[정리4] JS기능
+		JavaScript is a prototype-based, garbage-collected, dynamic language, supporting multiple paradigms such as imperative, functional, and object-oriented.
+			prototype-based : 속성과 메소드를 다른클래스의 인스턴스에 추가하거나 참조하는 방식    typeof class{} : function
+							=> 이미 존재하는 객체(프로토타입)을 복사하거나 참조하여 새로운 속성과 메소드를 동적으로 확장해 가는 형식
+
+		exem)
+			1) 생성자 함수 정의
+				function MyTest(name, addr) {
+					this.name = name, 
+					this.addr = addr; }
+			2) 프로토 타입에 공통 메소드 추가
+				MyTest.prototype.getName = function() {return "hello";}
+
+		ex)가장 대표적인 프로토타입 프로그래밍은? JS, Lua 등
+
+======================================================================
+
+HTML(hyper text markup languege) : tag를 사용해서 doucument(data, text)를 정의 및 구조화
+CSS : document의 layout, color 등 style을 지정
+JavaScript : document의 function/ event를 정의(기능,동작) -> 일급함수 + 프로토타입 + 객체지향
+
+HTML에서 기억해야할것
+<form action="" method="" mime="">
+<input type="">
+
+CSS에서 기억해야할것
+selector 
+display : flex, grid
+
+
+Day36 10월 14일  day37 10월 15일 ================================================================
+
+( HTML DOM API  |   Fetch API )
+
+1. JavaScript web API의 개념을 이해하고 {브라우저에서 제공} 하는 DOM API, Event API, Fatch API의 역할과 동작 구조를 설명할 수 있다.
+	- 브라우저에서 js를 제공하는 기능  :   DOM 화면조작  +   Event 사용자의 행동처리  +   Fatch HTTP 통신
+
+2. DOM API(querySelector, createElement, append, remove, classList)를 활용하여 HTML 요소를 동적으로 생성, 수정, 삭제할 수 있다.
+	- html 문서의 객체 구조를 다루는 기능 : 요소선택 -> 생성 -> 수정 -> 추가삭제 -> css 클래스 변경
+
+	C - createElement(), append(), prepend()
+	R - querySelectot(), querySelectorAll(), getElementById(), getAttribute(), textContent
+	U - textContent, setAttribute(), classList.add(), classList.remove(), classList.toggle(), classList.replace(), style
+	D - remove(), removeChild(), removeAttriubute()
+
+	[DOM 상속 구조 1 = 브라우저 객체]
+
+	window
+                - document
+			 └─ html   ...(HTMLElement 계층)
+	
+		- navigator (브라우저 정보)
+		- location   (주소창 정보)
+		- console    
+
+	[DOM 상속 구조 2]
+		EventTarget  ->  Node  ->  Element(요소의 공통기능)  ->  HTMLElement(공통속성)  ->  HTMLInputElement ...
+					   	      -> Document
+
+	[DOM 상속구조_멋사]
+		EventTarget  -> Node   ( DOM의  node super)   -> Element 
+												 Document 
+												 Text
+				     -> window	(브라우저창 전역객체)
+
+	** 브라우저 환경에서 자바스크립트가 실행될때 windoow는 모든 것의 최상위 전역객체이기 때문에, window를 통해 DOM의 Node객체들을 접근하고 활용한다.
+
+3. Event API(daaEventListener, Event.target, preventDefault)를 활용하여 사용자 이벤트를 처리하고 이벤트 전파 및 위임 구조를 이해할 수 있다
+	=> 이벤트 등록, 발생요소 확인, 기본동작 취소, 버블링 위벤트 위임 등
+	=> Event Bubbling(버블링) : 자식 요소에서 이벤트가 발생됬을때 그 이벤트가 부모요소로 전달되는 현상
+		ex) <ul><li>의  <li>를 클릭했을 경우 클릭이벤트가 상위로 전달된다.
+
+	=> 이벤트 위임은 버블링과 반대로 자식요소마다 이벤트를 붙이지 않고 부모의 요소에 이벤트를 적용해서 자식에게 전달
+
+
+4. Fetch API의 비동기 통신 구조를 이해하고 fetch(), Promise, async/await를 활용하여 서버에 HTTP요청을 전송하고 응답을 처리할 수 있다.
+	-서버에 요청하고 응답을 비동기로 처리 : fetch() -> HTTP 상태확인 -> Json변환 -> 데이터활용
+
+async function getData() {      							// 1. 비동기함수 선언  async
+  const url = "https://example.org/products.json";
+  try {
+    const response = await fetch(url);						// 2.서버에 네트워크 요청을 fetch로하고, 응답이 올때까지 await으로 기다린다. 
+
+   // 3. 응답상태 확인 정상이면... 아니면 ...
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+   // 4. 응답받은 데이터를 Json 객체로 변환하고 완료될때까지 await으로 기다린다
+    const result = await response.json();
+    console.log(result);									// 데이터 활용
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
+5. DOM + Event + Fatch API를 통합하여 외부 REST API의 JSON 데이터를 조회하고 사용자 이벤트에 따라 화면을 동적으로 갱신하는 웹 애플리케이션을 구현할 수 있다.
+
+	- API : 프로그램이 다른 기능을 이용할수 있도록 제공하는 규칙
+	- Fetch API : 서버에 요청하고 응답을 받는 네트워크 통신 기능  fetch(https://example.org/products.json)
+	- HTTP 요청 : URL, 메소드, 헤더, 본문을 서버에 작업 요청
+	- Promise : 비동기 통신의 완료 실패를 리턴하는 객체
+	- async/await : Promise의 결과를 기다리면서 비동기 코드를 작성하는 키워드
+	- Response : 서버의 응답 상태, 헤더, 본문을 리턴
+	- JSON 변환 리턴 : 응답본문을 읽어서 js값으로 변환 response.json() 
+	- REST API : 클라이언트와 서버의 상호작용을 설계하는 구조의 원칙에 따라 기능을 제공하는 규칙 _CRUD + HTTP 메소드규칙 
+		C _생성 : POST     /api/users         회원등록
+		R _조회 :  GET      /api/users 	    회원목록조회
+		R _조회 :  GET      /api/users/1   1번 회원조회
+		U _수정 :  PUT      /api/users/1   1번 회원정보 전체수정 
+		U _수정 :  PATCH  /api/users/1   1번 회원정보 일부수정 
+		D _삭제 : DELETE  /api/users/1   1번 회원정보 삭제
+
+===================================================================================================
+클라이언트   						Fetch(HTTPRequest) -> 			RestAPI 서버 		 <-조회결과->		 데이터베이스
+브라우저[html + js + DOM + Event] 	 <- json(HTTPResponse)		   요청처리|업무로직                                             데이터 
+===================================================================================================
+
+
+
+Day38 10월 16일 Day39 10월 19일  ========================================================================
+
+1. React.js의 개념과 컴포넌트(Component) 기반 구조를 이해하고 기존 HTML, JavaScript DOM 방식과의 차이를 설명할 수 있다.
+
+2. React 개발 환경(Vite + React)를 구성하고 프로젝트의 디렉터리 구조 및 주요 설정 파일의 역할을 이해할 수 있다.
+	Build a React app from Scratch ( 도구 + 패턴규칙)₩
+		1단계(Install a build tool) : _html로딩 및 코드 분할 빌드 vite, parcel, rsbuild_선택해서 도구 설치
+				vite _{React = Rollup기반} , parcel _{Zero-config 설정없음=자체번들 포함} , rsbuild _{Webpack}
+
+
+		2단계(Build Common Application Patterns) : 라우팅, 데이터 패칭, 코드 분할 등
+
+	 Rollup기반이란? Tree Shaking(필요없는 함수나 변수를 깔끔하게 제거)  + ESM기반 모듈(export | import) + 코드분할 + 플러그인
+
+	* 개발시(vite dev) _번들링하지 않고 브라우저 방식 ESM모듈사용 + 배포시(vite build) _Rollup엔진가동해서 코드 압축 및 최적화 
+
+	* 아래 명령어로 프로젝트 생성
+	npm 			: 외부 도구 다운로드
+	create vite@latest	: vite의 가장 최신버전으로 생성
+	my-app			: 프로젝트 폴더
+	--				: create vite에게 뒤에 오는 옵션 명령을 전달하겠다
+	--template react-ts	: 템플릿 종류룰 지정하겠다.
+		=> my_app 
+				- 설정파일 + 기본구조
+		=> cd my_app : 생성폴더 이동
+		=> npm install : 필요한 라이브러리 설치
+		=> npm run dev : 로컬 서버 실행
+	
+
+
+3. JSX (JavaScript XML)문법의 특징을 이해하고 JavaScript 표현식을 활용하여 화면 요소를 작성할 수 있다.
+
+4. 함수형 컴포넌트(Function Component)를 선언하고 import / export를 활용하여 컴포넌트를 분리하고 호출할 수 있다.
+
+5. React의 진입점(main.jsx), App 컴포넌트와 createRoot()의 역할을 이해하고 컴포넌트 기반 웹 페이지를 구현할 수 있다.
+
+
+=====================================================================================
+
+JavaScript
+- Document의 function / event (기능/동작) 정의
+- 일급함수(익명+콜백+고차) + 프로토타입(참조,복사,확장) + 객체지향(다형성)
+
+scope
+- closure : 상태 유지 + 데이터은익, 보호
+
+this
+- 나 객채 : 객체 메서드, 생성자 함수
+- 전역 객체(window) : 전역, 함수
++ 화살표 함수는 this를 가지지 않음
+
+DOM(Document Object Model)
+- document.getElementById
+- document.getElements
+- document.querySelector()
+- document.querySelectorAll()
+
+
+Day40 10월 20일 ===========================================================================
+
+* 데이터 전달 + 사용자 행동에 따라 화면이 바뀌는 구조 =>   [ 이벤트 -> state변경 -> 재렌더링 -> 변경된 화면표시 ]
+
+1. React 컴포넌트의 재사용 구조를 이해하고 Props(Properties)를 활용하여 부모 컴포넌트에서 자식 컴포넌트로 데이터를 전달할 수 있다.
+
+2. State와 useState Hook의 개념을 이해하고 {상태값 변경에 따른 컴포넌트의 재렌더링(Re-rendering)구조} 를 구현할 수 있따.
+	=> 버튼 클릭으로 숫자 증가
+
+3. React 이벤트처리(Event Handling)방식을 이해하고 onClick, ocChange, on Submit 등릏 활용하여 사용자 입력과 상태 변경을 연동할 수 있다.
+	=> InputBinding = 사용자가 입력창에 타이핑을 할 때 그 값을 실시간 화면에 반영하는 상태	
+
+4. 조건부 렌더링(Conditional Rendering)과 리스트 렌더링(map, key)을 활용하여 데이터 상태에 따라 화면을 동적으로 구성할 수 있다.
+	=> 조건에 맞는 화면, 배열 목록 표시
+
+5. Props와 State를 결합하여 부모,자식 컴포넌트 간 데이터 흐름을 이해하고 상태 끌어올리기(Lifting State Up)를 활용한 컴포넌트 연동을 구현할 수 있다.
+	=> 함께 사용하는 상태를 공통 부모에서 관리(자식의 입력값을 부모에 반영하고 다른 자식에게 전달)
+
+
+=============================================
+
+Async(비동기 통신) : 특정 작업의 요청 결과를 기다리지않고, 다른 작업을 수행하다가, 특정작업의 결과가 "응답"되면 해당 작업에 이어서 다른 작업을 할수 있도록 하는 통신방법
+
+프로그램 전체가 기다리는 것과, 내가 원하는 작업의 결과를 기다리는 것은 다르다.
+=> 비동기 통신에서의 기다림은 내가 원하는 작업의 결과를 기다리는 동안 프로그램은 다른 일을 할수 있다.
+=> 프로그램은 다른 일을 하고 있다가 내가 원하는 작업의 결과(일반적으로는 데이터) 가 응답 되면 다음 작업을 수행
+
+
+CSR(client Side Rendering) :  react / vue
+	- 서버는 (자원) 요청에 대한 응답
+	- 처음 화면 요청은 비어있는 html을 응답 / 이후에는 javascript가 화면을 렌더링(client-side)
+	- 일반적으로(항상은 X)  SSR보다 SEO 관리에 불리하다.
+
+SSR(Server Side Rendering) : JSP(JavaServerPage) / thymeleaf
+	- 서버에서 화면을 모두 동적으로 렌더링 후 client에게 응답(server-side)
+
+SPA : Single Page Application
+	- 처음 html 문서가 로드 된 후, 페이지 이동이 아니라 javascript를 통해 화면 변경
+
+MPA : Multi Page Application
+	- 페이지 이동 시 서버에서 새로운 html을 응답받아 화면 변경
+
+SEO : Search Engine Optimization
+	- 검색엔진
+	- <div> 대신 의미가 드러나는 태그를 사용시 접근성 SEO 향상
+	
+
+Day41 10월 21일 ========================================================================
+
+	*React Hooks -> useEffect -> Dependency / CleanUp -> useRef -> Fetch / Axios -> REST API연동
+	
+	Functions starting with use are called Hooks.  : 함수형 컴포넌트에서 use로 시작하는 React기능 함수
+		=> useState()	: 상태값 저장 + 변경시 렌더링 요청 _카운터, 입력값, 회원목록
+		=> useEffect()	: 렌더링 후 + 외부시스템과 동기화 _ 서버요청, 이벤트활용
+		=> useRef()	: 렌더링 사이의 값 유지 + DOM 참조 _ 입력창 포커서, 타이머 ID
+
+
+1. React Hook의 개념과 컴포넌트 생명주기(Lifecycle)를 이해하고 useEffect()를 활용하여 렌더링 이후의 부수효과(Side Effect)를 처리할 수 있다.
+=> 컴포넌트생명주기 : 마운트(Mount) _컴포넌트가 처음화면에 렌더링  -> 업데이트(Update) _State, Props가 변경되면 컴포넌트가 재렌더링 
+					-> 언마운트(Unmount) _컴포넌트가 화면에 소멸
+
+2. useEffect의 의존성 배열(Dependency Array)과 정리 함수(Cleanup)의 역할을 이해하고 컴포넌트의 마운트, 업데이트, 언마운트 과정에 따른 동작을 제어할 수 있다.
+[의존성 배열(Dependency Array)]
+	=> useEffect(callback, [deps]) : 2번째 전달되는 매개인자의 배열에 의해 훅이 실행되는 시점이 달라진다.
+		- 배열을 생략useEffect(callback)_렌더링할때마다 실행 
+		- 빈배열useEffect(callback, [])_마운트할때 단 한번 실행
+		- 값이있는 배열useEffect(callback, [value])_마운트실행 + value변경시 실행
+[Cleanup]
+	=> useEffect의 내부에서 return하는 함수명명 _컴포넌트가 언마운트 될때 다음 effect가 실행되기 직전에 실행된다.
+ 
+3. useRef Hook의 개념을 이해하고 DOM 요소에 직접 접근하거나 {재렌더링 없이 유지해야 하는 값을 관리}  할 수 있다.
+	ex) const inputRef = useRef(null);
+	// 버튼을 클릭할 경우 input에 포커스를 주고싶다.
+	const handleFocus = ()=> {
+		inputRef.current.focus();
+	}
+
+4. Fetch API와 Axios를 활용하여 외부 REST API에 비동기 요청을 전송하고 JSON 응답 데이터를 React의 State와 연동할 수 있다.
+
+5. useEffect + useState + Axios를 결합하여 서버 데이터 조회, 로딩(Loading), 오류(Error) 처리 밒 동적 화면 갱신 기능을 구현할 수 있다.
+
+
+=============
+Myreact02 -> 프로젝트
+		내용은 동일하게 실행해서 똑같이 나오는지 확인
+
+
+Day42 10월 22일 ===================================================
+
+1. Node.js(JS 실행환경)와 Express(간펴한 웹서버 프레임워크)의 개념 및 서버 동작 구조를 이해하고 Express 기반 웹 서버를 생성하여 실행할 수 있다.
+	Express의 기본구조 : 모듈호출 -> 웹앱을 초기화 -> 미들웨어와 라우팅 설정 -> 서버실행
+
+2. Express의 라우팅(Routing)과 미들웨어(Middleware)구조를 이해하고 app.get(), app.post()등을 활용하여 클라이언트 요청을 처리할 수 있다.
+	- 라우팅(Routing) : 클라이언트 요청 URL  +  HTTP메소드에 따라 알맞는 로직을 실행
+	- 미들웨어(Middleware) : 요청과 응답사이의 공통 기능처리 -> 순차적으로 Controller <-->Mode(biz,dao) 진행
+
+3. REST API(GET, POST, PUT, DELETE)의 개념을 이해하고 JSON기반의 데이터 요청 및 응답 처리 기능을 구현할 수 있다.
+	=> POSTMAN : 백엔드 개발이나 API연동시 [ API 테스트+ 디버깅 ]을 하는 도구 : <--- Req | Res --->  https://jsonplaceholder.typicode.com/
+
+    EndUser  <--- HttpRequest | HttpResponse --->  [FE_React(html5+css+js)  ]  <--- HttpRequest | HttpResponse ---> [BE_ Express(Routung+Middleware) + DB
+
+	1. 전체조회   GET	    https://jsonplaceholder.typicode.com/posts
+	2. 한건조회   GET	    https://jsonplaceholder.typicode.com/posts/1
+	3. 생성	    POST	    https://jsonplaceholder.typicode.com/posts
+	4. 수정	     PUT	    https://jsonplaceholder.typicode.com/posts/1
+	5. 삭제	   DELETE    https://jsonplaceholder.typicode.com/posts/1
+
+4. React + Axios + Express를 연동하여 Front-End와 Back-End 간 비동기 데이터 통신을 구현하고 CORS 설정을 적용할 수 있다.
+
+
+
+Day43 10월 23일 =======================================================
+
+1. React + Express + MySQL 기반 CRUD 구조를 이해하고 Front-End와 Back-End 간 데이터 처리 흐름을 설명할 수 있다.
+
+2. Express 의 MVC 패턴(Controller / Service / DAO)을 적용하여 라우팅, 비즈니스 로직, 데이터베이스 접근 기능을 계층별로 분리하여 구현할 수 있다.
+
+3. React + Axios를 활용하여 사용자 입력 데이터를 Express 서버에 전달하고 POST / PUT / DELETE 요청으로 데이터의 등록, 수정, 삭제 기능을 구현할 수 있다.
+
+4. Promise와 async / await를 활용하여 MySQL의 비동기 데이터 처리 구조를 구현하고 try / catch 를 통한 예외처리를 적용할 수 있다.
+
+5. 검색(search)과 페이징(Pagination)기능을 추가하여 조건별 데이터 조회 및 목록 화면을 동적으로 구현할 수 있다.
+
+
+===========================================
+- mysql2 : mysql "driver"
+- Sequelize : rdb connection library(ORM- Object Relational Mapping)
+
++ mongoose : mongdb "driver"
+
+
+# 1. 전체 사용자 조회 (GET)
+curl http://localhost:3000/api/users/
+
+# 2. 특정 사용자 조회 (GET)
+curl http://localhost:3000/api/users/1
+
+# 3. 사용자 등록 - hong-gd (POST)
+curl -X POST "http://localhost:3000/api/users/" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "lee-ss", "addr": "incheon"}'
+
+# 4. 사용자 정보 수정 (PUT)
+curl -X PUT "http://localhost:3000/api/users/4" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "이순신", "addr": "인천"}'
+
+# 5. 사용자 삭제 (DELETE)
+curl -X DELETE "http://localhost:3000/api/users/1"
+
+# 6. 사용자 등록 - kim-sd (POST)
+curl -X POST "http://localhost:3000/api/users/" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "kim-sd", "addr": "suwon"}'
+
+
+Day45 10월 27일  =================================================
+
+1. 풀스택(Full-Stack) 애플리케이션의 FE / BE 분리 구조를 이해하고 React(Front-End)의 역할 및 데이터 처리 흐름을 설명할 수 있다.
+	=> 로직설계 및 Aplication구조 : 요청의 흐름을 확인  |  각 계층에서 처리하는 대상  |  화면과 서버의 역할을 분리
+	=> 프로젝트의 환경변수(.env)와 전역설정(DB, 공통API, URL)
+		[case1 : 환경변수(.env) => 버전관리 + 배포 ]
+			BE : Node.js -> dotenv -> .env -> app.js로 모듈형태로 호출
+			FE : React+VITE -> VITE_ -> .env
+
+		[case2 :  전역설정(DB, 공통API, URL) _대용량 데이터(실시간) 디버깅 + 로컬머신 + 클라우드 테스트 ]
+			BE : Express -> 미들웨어 및 공통모듈(app.js, db.js) -> app.use()로 선언 + require("./config/db.js")
+			FE : Axios -> axios.create({url:http~) 설정, 모든 API요청시 URL을 반복해서 사용하지 않고 전역으로 공유
+
+
+2. Express의 Router -> Controller -> Service -> DAO(Repository) 계층 구조를 이해하고 각 계층의 역할과 책임을 분리하여 구현할 수 있다
+	=> 	Router : 어떤 요청일까? http메소드&경로를 Controller에게 연결
+		Controller : 요청을 어떻게 받아서 응답을 처리할까? [유효성검사 + 페이지이동] param + query + body 데이터를 읽어서 Service호출, 상태코드 + JSON응답
+		Service	: 어떤 업무 규칙을 적용할까? [Biz + DAO]중복확인 + 업무 검증 + 다중 DAO 작업 조합
+		DAO(Repository) : DB에서 어떻게 처리를 할까?
+
+	* Service -> DAO(Repository)는 req, res를 직접 사용하지 않는다.
+
+3. React의 컴포넌트(Compornent)와 API 서비스 모듈을 분리하고 Axios를 활용하여 백엔드 REST API와 연동할 수 있다.
+	=> 페이지_CRUD 화면단위구성, 컴포넌트_재사용 가능한 UI, API모듈_Axios 요청함수와 주소관리, State_서버데이터, 입력값, 로딩, 오류처리
+
+4. Express Router와 Controller를 활용하여 HTTP요청(GET, POST, PUT, DELETE)을 처리하고 Service 계층에서 비즈니스 로직을 구현할 수 있다.
+	React Router :  url에 의해 어떤 화면을 보여주는지 결정
+	Express Router : http 메소드와 url에 따라 어떤 서버로직을 실행할 것인지 결정
+
+5. React + Axios -> Express Router -> Controller -> Service -> DAO -> MySQL의 
+				통합 구조[EndUser -> FE -> BE-DB]를 적용하여 CRUD기능을 갖춘 풀스택 웹 애플리케이션을 구현할 수 있다
+
+
+Day46 10월 28일 ==========================================================================
+
+1. Front-End(React) _Client와 Back-End(Express) _Server의 역할과 구조를 비교하고 각 계층의 기능 밒 데이터 처리 흐름의 차이를 설명할 수 있다.
+
+2. React의 컴포넌트(Compornent)_재사용UI, 페이지(Page)_화면단위, API서비스(Axios)_서버통신담당 모듈을 분리하여 재사용 가능한 Front-End 프로젝트 구조를 구현할 수 있다.
+
+3. Back-End(Express)의 동기(Synchronous)_[작업의 흐름을 순서대로 진행], 비동기(Asynchronous)_[완료 결과를 후처리] 처리 방식을 비교하고,
+	{콜백 함수(Callback) | Promise | async/await} 구문의 차이와 실행 흐름을 이해하여 MySQL 데이터 처리 로직에 적용할 수 있다.
+
+4. React + Express + MySQL기반 풀스택(Full-Stack) 프로젝트를 통합하고 기능 테스트 및 오류 수정을 통해 완성할 수 있다.
+
+	React _UI | UX 이벤트 + API 모듈 | Axios -> Express Router -> Controller -> Service -> DAO -> MySQL -> JSON응답 -> State변경 -> 화면 재렌더링
+
+	[FE]
+	  Axios : JS에서 브라우저와 node.js간의 사용하는 Promise기반 HTTP 클라이언트 라이브러리, {서버에 데이터를 요청하고 응답받는 일}
+	  API 모듈 | Axios + React : 백엔드 서버의 DB CRUD 요청을 한 후 결과를 State 적용
+
+	Axios기능 : HTTP메소드 지원, 비동기처리, 자동으로 데이터 JSON처리, 인터셉터 _헤더인증 토큰추가, 에러공통처리
+
+	[콜백 함수(Callback) | Promise | async/await] = 결과처리 + 오류처리 확인
+	  콜백 함수(Callback) : 결과 후 전달할 함수 실행  , (err, results)
+	  Promise		: .then()으로 결과를 연결  ,  catch()
+	  async/await	: await으로 Promise결과를 순차적으로 작성 , try / catch
+
+	[ Axios  |  React Router  |  Express router ]  => Axios는 서버와 데이터를 주고 받고, 라우터는 경로에 따라 화면이나 처리함수를 선택한다.
+	ex) EndUser -> 사원목록을 클릭 -> React Router가 사원 목록 페이지를 표시한다 -> 해당페이지에 Axios가 사원데이터를 요청 -> Express Router가 Controller에 요청
+			-> 서버가 결과를 응답하면 React가 데이터를 State에 저장한 다음 화면에 표시한다.
+
+	Axios		  : HTTP Req&Res, React&Node.js 사용위치, axios.get("/api/emps");	=> 서버 응답 데이터 받기
+	React Router	  : url에 따라 화면 선택, FE 사용위치 <Route path="/emps" element="{empList/} />	=> 해당 컴포넌트 표시
+	Express Router : url + http메소드에 따라 서버 처리 함수 선택, BE   router.get("/emps", controlller.getEmp);	=> Controller에 요청 실행 후 응답
+					
+
+================================================================================================
+	10월 28일 ~ 11월 12일 기초프로젝트 Q&A게시판만들기
+	[공지사항 : 제출문서 및 일정 가이드] + [10월29일 시작시 전체 가이드]
+	1. 팀별 입실 : 팀장선별, 아이템_29일까지 회의 및 인사, wbs (일정표 29일)
+
+===========================================
+
+HTTP : Client와 server가  data를 주고받기 위한 통신 규약
+
+HTML : document의 data(text, ...)를 정의 및 구조화 (<tag>사용)
+	<form> : submit event
+	<input>
+
+css : document의 layout, color, ..
+	selector(css 선택자) + display(flex, grid)
+
+JavaScript : document의 function(event) ->  기능(동작)을 정의
+	일급함수(익명, 콜백, 고차) + 프로토 타입(참조, 복사, 확장) + 객체지향(다형성)
+
+this 위치에 따라
+- 나 객체 : 객체 메소드, 생성자 함수 
+- 전역 객체 : 전역, 함수
+* 화살표 함수는 this를 가지지않는다.
+
+DOM(Document Object Model) 
+ - document.querySelector() | querySelectAll()
+ - getElementById() | getElementsBy 
+
+React : Front-End Library
+ - virtual dom : 변경된 부분만 리렌더링
+ - component : 재사용 가능한 UI
+   jsx : JavaScriptXML -> js 안에서 html tag형태로 작성
+   Props : 부모->자식으로 전달되는 데이터
+   State : component가 관리하는 상태
+   hook : react function
+
+Node.js : js Async event driven runtime (v8 Engine)
+  module단위로 분리
+  
+Express : JS web Framework
+  middleware : req / resp 와 server 사이에서 intercept 해서 기능 추가
+  route : url + http메소드 -> 요청에 맞는 작업 수행 -> 응답
+
+* REST(FUL) API : resource(자원)중심 API
+GET
+POST
+PUT/PATCH
+DELETE
+
+* 검사하지 않는 숙제
+- github에서 pull request 하는 방법 공부!
+
+
+Day 47 10월 29일(목) =============================================================
+
+1. Q&A 게시판 풀스텍 프로젝트의 개발목적과 요구사항을 이해하고 팀별 서비스 기획 및 차별화 기능을 정의할 수 있다.
+
+2. 프로젝트 기획문서를 작성하여 [서비스 개요, 타깃 사용자, 핵심 기능, 기술 스택 및 팀원별 역할을 구체화]할 수 있다.
+
+3. 요구사항 분석서를 작성하고 회원,질문,답변,검색 기능을 구분하여 기능 요구사항과 비기능 요구사항을 정의할 수 있다.
+
+4. WSB(Work Breakdown Structure)를 활용하여 프로젝트 개발 일정을 수립하고 팀원별 담당 업무, 작업 기간 및 진행 상태를 관리할 수 있다.
+
+5. React + Express + MySQL 기반 풀스택 프로젝트의 FE/BE 역할을 분담하고 GitHub 협업 구조와 산출물 제출 체계를 구성할 수 있다.
+
+
+Day48 10월 30일(금) =============================================================
+
+1 요구사항을 기반으로 주요 엔티티와 속성을 도출하고 DB테이블 간 관계를 설계할 수 있다.
+	1단계 : EndUser 요구사항 => 사용자가 회원가입을 하고, 로그인 한 후 질문을 작성하고, 다른사람이 답변을 달수 있어야 한다.
+	2단계 : 엔티티 도출 => 1단계 문장에서 명사들 중 시스템에서 관리해야하는 핵심 주체 추출 -> 회원, 질문, 답변
+	3단계 : 속성 도출 => 핵심 주체가 가져야 할 세부 정보
+	4단계 : 관계도 
+
+	기획문서 : " 우리 개발자가 무엇을 왜 어떤 방식으로 만들까?" => 소프트개발 청사진
+			서비스개요목표 | 요구사항정의서 {기능 요구사항과 비기능 요구사항} | UserFlow | 화면정의서 | 데이터요구사항개요
+
+
+2. ERD(Entity Relationship Diagram)를 활용하여 회원 질문 답변 테이블의 관계와 제약조건을 정의할 수 있다.
+
+3. Router -> Controller -> Service -> Repository구조를 이햏고 백엔드 클래스 및 모듈의 책임을 설계할 수 있다.
+
+4. GitHub 저장소와 React(Vite),Express 개발 환경을 구성하고 FE/BE 프로젝트를 분리하여 관리 할 수 있다.
+
+ * 프로젝트 진행: DB 명세서, 클래스 다이어그램, API 명세 화면 설계 착수, GitHub 초기 환경 구성
+
+
+Day49 11월 3일(화) - 설계 확정 및 2차 산출물 제출 ======================================================
+
+1. DB명세서와 ERD를 완성하고 테이블별 PK FK 데이터타입 및 제약조건을 정의할 수 있다
+
+2. 클래스 다이어그램을 작성하고 Controller, Service, Repository및 도메인 모델의 관계를 표현할 수 있다.
+
+3. MySQL 데이터베이스를 생성하고 schema.sql을 활용하여 테이블 구조를 구현할수 있다.
+
+4. React Router, 페이지 컴포넌트, Axios를 활용하여 프론트앤드의 기본 화면 및 API 통신 구조를 구성할 수 있다.
+
+5. API 명세와 화면 설계를 확정하고 요구사항 DB 클래스 구조 간 정합성을 검토할 수 있다.
+	=> 요구사항 정의서 <-> ERD/DB 명세서 <-> 클래스  다이어그램 간 데이터명과 엔드포인트가 일치하는지 정합성을 최종 검토!
+
+	제출 : 03_DE명세서_팀명.pdf, 04_클래스다이어그램_팀명.pdf, WBS{ 작업의 세분화[BE][FE], 담장자 지정, 선행작업, 진행률% }  
+
+
+Day50 11월 4일 ==========================================================
+
+1. Express + MySQL을 연동하고 Repository 계층을 활용하여 데잍베이스 CRUD 처리 구조를 구현할 수 있다.
+
+2. 쿠기 & 세션, JWT(토큰기반인증), OAuth 2.0 / OpenID, API Key / Basic Auth의 웹, 어플리케이션 인증 방법을 구분하고 설명할 수 있다.
+
+	- 쿠기 & 세션: 서버 측 세션 저장소에 로그인 정보를 유지하고 클라이언트가 세션ID를 쿠키로 받아 요청할 때 마다 전송하는 방법 (Scale-out시 세션공유_Redis등 필요)
+
+3. JWT(JSON Web Token)기반 회원가입 로그인 기능을 구현하고 bcrypt를 활용하여 비밀번호를 안전하개 저장할 수 있다.
+	: bcrypt를 활용해 평문 비밀번호를 안전한 해시(Hash)값으로 변환하여 DB에 저장
+	: 로그인 시 비밀번호 검증 후 JWT(JSON Web Token) 발급
+
+4. 인증 미들웨어를 활용하여 사용자 인증이 필요한 API에 접근 제어를 적용할 수 있다,
+	: 헤더(Authoriation: Bearer Token)에 담긴 JWT를 검증하고, 유효한 사용자만 보호된 라우트에 접근할 수 있도록 제어
+
+5. 질문 게시판 CRUD API를 구현하고 목록 조회, 상세조회, 등록, 수정, 삭제 기능을 처리할 수 있다.
+
+6. React + Axios를 활용하여 로그인,회원가입 및 질문 목록 화면을 구현하고 백엔드 API와 연동할 수 있다.
+
+진행 : Auth API, Quesition API, 로그인, 호원가입 화면 구현 
+
+
+Day51 11월 5일 =================================
+
+1. 질문 게시판의 CRUD 기능을 완성하고 작성자 권한에 따른 수정, 삭제 처리를 구현할수 있다.
+
+2. 검색(Search)과 페이징(Pagination)을 적용하여 키워드별 질문 조회 및 페이지 단위 목록 처리를 구현할 수 있다.
+
+3. 답변 등록, 수정, 삭제 기능을 위한 Answer API를 설계하고 구현할 수 있다.
+
+4. React의 질문 목록 상세 작성 컴포넌트를 구현하고 Axios를 활용하여 백엔드 API와 연동할 수 있다.
+
+5. FE/ BE 통합 과정에서 발생하는 요청, 응답 오류를 점검하고 주요 기능의 저상 동작 여부를 검증할 수 있다.
+
+진행 : Question API 완성 Answer API구현, React 게시판 화면 연동
+
+
+
+Day52 11월 6일 =======================================
+
+1. MVP(Minimum viable product)의 개념을 이해하고 프로젝트의 필수 기능 구현 범위를 점검할 수 있다.
+
+2. 회원가입, 로그인, JWT 인증 기능을 시연하고 사용자 인증 및 접근 제어의 정상 동작을 확인할 수 있다.
+
+3. 질문 답변 CRUD와 답변 채택 기능을 시연하고 데이터베이스 처리 결과를 검증할 수 있다.
+
+4. 검색, 페이징 기능과 React, Express 간 API 연동 상태를 확인하고 오류 발생 원인을 분석할 수 있다.
+
+5. 중간점검 발표를 통해 구현 완료 범위, 미완료 기능, 기술적 문제점 및 향후 개선 계획을 설명할 수 있다.
+	- [필수 기능 점검 방법 : 핵심 유저 스토리(User Story)정의 -> Must-have_필수 vs Nice-to-have_부가 기능 분리 -> FE, BE 연결성 -> Scope Creep ]
+
+점검 : 필수 기능 MVP 시연 및 주간 리뷰,회고 
+
+
+
+Day53 11월 9일 ====================================================
+
+1. 팀별 프로젝트 기획안에 정의된 차별화 기능을 분석하고 구현 우선순위를 결정할 수 있다.
+
+2. 태그 분류추천 등 팀별 선택 기능을 구현하고 기존 게시판 기능과 통합할 수 있다.
+
+3. 추가 기능에 필요한 DB테이블 및 API를 확장하고 기존 데이터 구조와의 관계를 관리할 수 있다.
+
+4. React 컴포넌트를 확장하여 신규 기능 UI를 구현하고 Axios를 통해 백엔드와 연동할 수 있다.
+
+5. 추가 기능의 동작 결과를 검증하고 WBS 및 관련 설계 문서에 변경 사항을 반영할 수 있다.
+
+진행 : 팀별 차별화 기능 개발
+
+
+Day54 11월10일 ==========================================================
+
+1. 팀별 프로젝트의 기능 구현 진행률과 완성도를 점검하고 미완료 기능에 대한 우선순위를 설정할 수 있다.
+
+2. 사용자 시나리오 기반 기능 테스트를 수행하여 정상적인 데이터 처리와 화면 전환 여부를 확인할 수 있다.
+
+3. React의 상태 관리 및 Axios 비동기 통신 과정에서 발생하는 오류를 분석하고 수정할 수 있다.
+
+4. Express의 예외 처리 및 MySQL데이터 정합성을 점검하고 기능별 오류를 개선할 수 있다.
+
+5. 프로젝트의 [핵심 기능과 팀별 차별화 기능]을 통합하여 사용자 관점에서 서비스 완성도를 높일 수 있다.
+
+진행 : 기능별 완성도 점검 및 오류 수정
+
+
+Day 55 11월11일 =============================================================
+
+1. React 컴포넌트의 재사용성과 상태 관리 구조를 점검하고 중복 코드를 개선할 수 있다.
+
+2. Express의 Router -> Controller -> Service -> Repository 계층별 책임을 검토하고 유지보수 가능한 코드로 리팩토링할 수 있다.
+
+3. Promise / async-await 기반 비동기 처리와 공통 예외 처리 구조를 개선하여 백엔드 안정성을 높일 수 있다.
+
+4. JWT 인증,인가 입력값 검증 및 환경변수(.env)관리를 점검하여 보완 취약 요소를 개선할 수 있다.
+
+5. GitHub Pull Request와 코드 리뷰를 활용하여 팀원별 개발 코드를 통합하고 프로젝트의 코드 품질을 향상시킬 수 있다.
+
+진행: 코드 리팩토링, 보완 점검 및 협업 코드 통합
+
+
+Day56 11월 12일 ============================================================
+
+1. FE/BE/DB 전체 통합 테스트를 수행하여 사용자 요청부터 데이터베이스 처리 및 화면 출력까지 정상 동작 여부를 검증할 수 있다.
+
+2. 회원질문ㄷ답변검색페이징차별화 기능을 실제 사용자 시나리오에 따라 테스트할 수 있다.
+
+3. JWT 인증, 접근 권한, 입력값 검증 및 예외 처리를 점검하여 보안 취약점과 기능 오류를 개선할 수 있다.
+
+4. 최종 기능 동결(feature Freeze)의 목적을 이해하고 신규 기능 개발을 종료한 후 안정화 단계로 전환할 수 있다.
+
+5. 프로젝트의 ERD, API명세서, 클래스 다이어그램 및 실제 구현 코드의 정합성을 검토하고 최종 산출물에 반영할 수 있다.
+
+
+
+Day57 11월 13일 =============================================================
+
+1. 프로젝트 기획문서, 요구사항 분석서, DB명세서, 클래스 다이어그램을 최종 구현 결과에 맞게 수정하고 최신화할 수 있다.
+
+2. API명세서와 WBS를 정리하고 기능별 구현 완료 여부 및 팀원별 개발 성과를 문서화할 수 있다.
+
+3. {README.md} 에 프로젝트 소개, 기술스택, 실행 방법, 주요 기능 및 팀원별 역할을 작성할 수 있다.
+
+4. 최종 발표자료(PPT/PDF)를 구성하여 프로젝트 기획의도, 시스템 아키텍쳐, 핵심 기술 및 문제 해결 과정을 설명할 수 있다.
+
+5. 팀별 발표 리허설과 주요 기능 시연을 통해 발표 시간, 실행 환경, 예상 질의응답 및 오류 대응 방안을 점검할 수 있다.
+
+진행: 최종 산출물 작성, 발표 자료 준비 및 리허설
+
+
+Day58 11월 16일 ============================================================
+
+1. 프로젝트 기획 배경과 개발 목적을 설명하고 서비스의 핵심 기능, 타깃 사용자 및 팀별 차별화 요소를 발표할 수 있다.
+
+2. React + Express + MySQL 기반 풀스택 아키텍쳐를 설명하고 MVC 계층 구조, ERD 및 REST API 설계 내용을 발표할 수 있다.
+
+3. 회원가입, 로그인 -> 질문작성 -> 답변 등록 -> 답변 채택 -> 검색, 페이징 등 주요 기능과 차별화 기능을 실제 시연할 수 있다.
+
+4. 프로젝트 개발 과정에서 발생한 기술적 문제와 해결 방법을 설명하고 팀원별 역할, 협업 과정 및 개발 성과를 발표할 수 있다.
+
+5. 최종 프로젝트 결과물을 평가하고 회고를 통해 구현 완성도, 기술 활용 느력 및 향후 개선 방향을 제시할 수 있다.
+
+
+Day59 11월 17일 디자인 패턴 개요 및 생성 패턴 =====================================
+Spring FrameWork
+[1단계] IoC, DI 이해 -> 제어의 역전, 의존성 주입, 컨테이너
+[2단계] Bean, ComponetScan   -> Bean 등록 방식, 생명주기, 스코프
+
+.class   |  @Bean  <bean/>  
+
+Introduction to the Spring IoC Container and Beans  : 객체생성, 연결, 생명주기를 스프링컨테이너가 담당(IoC, 제어의 역전), 관리되는 객체(Bean)
+											org.springframework.beans
+											org.springframework.context
+
+Container Overview : BeanFactory(Bean여러개) 와 ApplicationContext 가 설정 메타데이터를 읽어서 Bean을 조립하고 관리하는 컨테이너 구조
+					Container = BeanFactory[객체들] + ApplicationContext[어플리케이션 설정]
+
+					- org.springframework.beans = 객체 관리
+						org.springframework.beans.factory.BeanFactory : 모든 유형의 객체를 관리할 수 있는 최상위 인터페이스
+							use ListableBeanFactory and/or BeanFactoryUtils.
+
+					- org.springframework.context = 어플리케이션 설정 = BeanFactory + FileResource + Event + Internationalization + Context 상속관리
+						org.springFramework.context.ApplicationContext
+							AnnotationConfigApplicationContext : @Configuration, @ComponentScan 등 @으로 .class 위에 설정
+							ClassPathXmlApplicationContext('application.xml') : 클래스패스 classpath: 경로기준으로 xml을 읽어 빈을 생성
+							FileSystemXmlApplicationContext : 파일시스템 filr: 경로기준의 xml 읽어 빈을 생성
+
+						class 형태 3종류 : annotation ,xml , file 
+
+						class Test()  => new Test();  | class Test{ private Test(){}}; => <Beab id="myTest" class = "com.sec01.Test"/>
+
+						=> Spring Bean 설정 방식(XML, Annotation, JavaConfig)
+				ex) public class MessageService{
+										public String hello() {return "안녕"}
+					} 
+
+case1 XML		beans.xml	<bean id ="messageService" class="com.test.MessageService />  
+				var context= new ClassPathXmlContext("beans.xml");
+				MessageService my = context.getBean("messageService", Message.class);
+	
+case2 Annotation	
+@Component
+	public class MessageService{
+						public String hello() {return "안녕"}
+					} 
+	var context= new AnnotationCofigApplicationContext("com.test");  // 패키지로 호출이 안전하다
+
+case3 JavaConfig 	beans.xml에 해당하는 설정 클라스를 하나 만들고 @Configration, @Bean을 선언한다.
+	@Configration
+	public class JavaConfig{
+		@Bean
+		public MessageService messageService(){
+				return new MessageService();
+		}
+		@Bean
+		public MessageService messageService02(){		// <bean id ="messageService02" class="com.test.MessageService />  
+				return new MessageService();
+		}
+	}
+	var context AnnotationCofigApplicationContext(JavaConfig.class");					자바 일반코드를 3개 케이스로 만들어보기
+
+
+
+
+Bean Overview	: Container가 인스턴스화, 관리, 조립하는 객체 정의(클래스, 이름|ID, 의존성, 스코프 등등) 
+				   factory-method를 만들 경우 => 생성과정에서 로직분기, 분류 | 외부라이브러리 | 테스트용 | 추가, 수정 단일코드 작성 등
+				   factory-bean | ID | Name 등의 선언 방법  | static, non-static  factory-method 선언방법
+
+Dependencies 	: Bean 협력관계, 생성자 | Setter  주입(DI)의 값 전달 및 설정, 의존성
+				  => 매개인자로 타입이 혼용되었을 경우  index | type | name_파라미터이름 | ref_bean 참조
+ 
+Bean Scopes		: Bean 객체를 어느 범위에서 공유할지 정하는 설정 = 객체를 공유하는 범위 = Bean의 생명주기와 공유 범위 
+				   singleton(default)	: 컨테이너별로 한개 공유
+				   prototype			: 컨테이너에 Bean 요청할때마다 새 객체 생성
+
+				   application(context)	: 웹 어플리케이션의 SevletContext 안에서 공유 = 웹 어플리케이션 공유 객체
+				   session				: HTTP 세션 안에서 같은 객체 공유
+				   request				: HTTP 요청에서 같은 객체 공유
+ 				   websocket 			: 하나의 세션안에서 같은 객체 공유 = 연결별 상태 객체 
+	[Bean Scope 선언방법 : 어노테이션 등록에서는 클래스에, JavaConfig에서는 @Bean 메서드에 @Scope로 선언한다, xml은 <bean scope=" " /> ]
+	ex) 어노테이션 등록에서는 클래스
+	@Component
+	@Scope("prototype")
+	class Test{}
+	ex) <bean id="test" class="Test" scope="prototpye"/>
+
+================================================================================================================
+Spring IoC 컨테이너는 빈 설정을 읽고, 객체를 생성하고, 의존성 주입하고 초기화한다.
+	singleton, prototype 는 언제 객체를 생성하고, 같은 객체를 리턴하는지의 유무에 있다.
+
+	Spring IoC  컨테이너가 빈을 관리하는 과정
+		빈 등록 설정(XML, @Component-scan, @Bean) -> Spring IoC 컨테이너 Bean 정의 등록<bean/> -> 객체 생성 [생성자 의존성전달, 메소드, 필드]
+		-> 초기화 콜백@PostConstruct -> getBean으로 리턴 -> Bean Scopes[singleton_컨테이너별로 한개 공유 | prototype_요청마다 새 객체] -> @PreDestroy로 소멸
+
+
+================================================================================================================
+
+Customizing the Nature of a Bean : Bean의 초기화 소멸 콜백 + Aware 인터페이스 활용
+Bean Definition Inheritance 		 : 상속의 개념
+Container Extension Points		 : 컨테이너 동작, 확장
+================================================================================================================
+Annotation-based Container Configuration		: @선언 | 관리 | 확장 | 환경설정 등      @로 선언하는 방법
+Classpath Scanning and Managed Components	: 내부 기본 @과 로직 흐름 MVC 관리 패턴 접근 방법
+
+Using JSR-330 Standard Annotations			: 자바표준 어노테이션(@Inject_생성자,필드, 메서드 의존성, @Named_이름으로 주입할 Bean) 
+													+ SpringDI에 연동하는 방식 
+								=> Spring ver6 & SpringBoot ver3 
+								=> import jakarta.*; 
+
+Java-based Container Configuration			: @Bean, @Configuration 등으로 컨테이너 설정
+
+Environment Abstraction					: 프로필(환경설정, 속성파일) 을 추상화 작업
+
+Registering a LoadTimeWeaver				: 클래스가 JVM에 로드되는 시점에 바이트를 가공(AOP등으로) 할수 있도록 위버를 등록하는 방법
+Additional Capabilities of the ApplicationContext : 메시지 국제화 | 리소스 로딩 | 이벤트 발행 등의 기능 제공 방법
+The BeanFactory API						: IoC 핵심 인터페이스 설명
+
+================================================================================================
+[3단계] AOP  -> 관점 지향 프로그래밍 (공통 관심사 분리, 프록시 동작 원리)
+
+SpringBoot에서 다룬다!!
+[4단계] Transaction  -> 전파 속성 및 격리 수준
+[5단계] Spring MVC  -> DispatcherServlet 요청 처리 흐름
+[6단계] SpEL, validation  -> 런타임 객체 조작 및 데이터 검증
+====================================================================
+
+Spring Boot
+[1단계] Controller/Service/Repository 구성 및 H2 DB 연결 확인
+[2단계] Valodation 및 Exception Handling 학습
+[3단계] API Versioning 예제(예 /v1/student, v2/students) : Controller. Entity
+[4단계] Swagger 연동 -> API 문서
+[5단계] HATEOAS를 이용한 {하이퍼 미디어} 링크 추가 연습
+
+[6단계] Spring Security를 통한 인증/인가
+[7단계] JPA 고급 매핑(1:1, 1:N, N:M 등)
+[8단계] Querydsl / Spring Data JPA 커스텀 쿼리
+
+[9단계] 웹 클라이언트와 통합(React, Vue 등)
+
+[10단계] CI/CD 및 클라우드 배포 (Docker, AWS/GCP emd)
+[11단계} (심화) WebSocket, 스케쥴링, 파일처리, 외부 API연동 등
+============================================================================
+1. GoF디자인 패턴 23개의 개념과 필요성을 이해하고 생성(Creational)구조(Sturictiural)행동(Behavioral) 패턴의 분류 및 특징을 설명할 수 있다.
+2. 싱글톤 패턴(Singleton Pattern)의 개념을 이해하고 객체의 인스턴스를 하나로 관리하는 구조를 Java 클래스로 구현할 수 있다.
+3. 팩토리 메소드 패턴(Factory Method Pattern)을 이해하고 객체 생성 책임을 하위 클래스에 위임하여 유연한 객체 생성 구조를 구현할 수 있다.
+4. 추상 팩토리 패턴(Abstract Factory Pattern)을 이해하고 관련된 객체들을 구체적인 클래스에 의존하지 않고 생성하는 구조를 구현할 수 있다.
+5. 빌더(Builder)와 프로토타입(Prototype) 패턴의 개념을 이해하고 단계별 객체 생성 및 객체 복제를 활용하여 생성 로직을 구현할 수 있다.
+
+===================================================================
+
+변경해보기
+
+class Score{
+	private final String name;
+	private final int kor;
+	private final int eng;
+
+	// 1. 외부에서 new 생성불가, Builder를 통해서만 생성
+	private Score(Builder builder) {
+		this.name = builder.name;
+		this.kor = builder.kor;
+		this.eng = builder.eng;
+	}
+
+	// 2. 각 getter 선언
+	// 3. toString() 재정의
+	// 4. static 내부 빌더 클래스
+	public static calss Builder{
+		private String name;
+		private int kor;
+		private int eng;
+		public Builder name(String name) {this.name = name; return this;}
+		public Builder kor(int kor) {this.kor = kor; return this;}
+		public Builder eng(int eng) {this.eng = eng; return this;}
+	}
+	// 5. 마지막으로 Score객체를 생성해서 리턴하는 builder메소드
+	public Score builder(){ retutn new Score(this);}
+}
+
+	// main 
+	Score score = new Score.Builder().name("길동").kor(90).eng(100).build();
+
+
+Java : OOP, 플랫폼에 독립적, 크로스 플랫폼
+
+OOP의 특징: 추상화 캡슐화 다형성 상속
+
+type
+- primitive : 값 자체(literal) -> byte, short, long, int ...
+- reference :  값이 저장되어 있는 "주소"
+
+class : 속성 + 기능
+
+*SOLID 원칙
+SRP : 단일책임 원칙
+OCP : 확장에는 개방하고, 수정에는 폐쇄
+LSP : 다형성 - 자식은 부모를 대체 가능
+ISP : 인터페이스 분리 원칙 - 사용하지않는 기능은 구현하지 않도록한다
+DIP : 의존관계역전 - 구현보다 추상화에 의존
+
+
+Array : 같은 타입의 여러 개의 데이터(값)를 하나의 변수로 관리
+Collection : 여러 개의 데이터(값)을 하나의 변수로 관리
+- index : LIst
+- value : Set
+- {key:value} : Map
+
+* <generics> 
+
+@FunctionalInterface : abstract method를 단 하나만 가지고 있는 interface
+
+-> Lamda expression : 익명구조를 간단한 표현으로 바꿔줌
+
+Stream : pipeline(chaining) -> 연산들을 연결하여 가공
+- 중간연산 : intermediate
+- 최종연산 : terminal
+
+input/ output stream : byte
+bufferd ~ : 입출력 보조
+
+channel / buffer : 양방향
+
+searialization : java object -> byte stream
+deserialization : java object -> 
+
+program
+process
+thread
+
+------
+spring framework
+- 경량 컨테이너
+- 확장성 및 유지보수
+- 오픈소스 자바 엔터프라이즈 프레임워크
+
+Design Pattern
+- Creational : 공유객체(static) / 비공유객체
+	singleton
+	factory
+	abstact factory
+	
+- Structural : 추상 // is ~ a
+
+- Behavioral : has ~ a
+
+Creational Pattern(생성 패턴)
+- singleton 		: 객체를 단 하나만 생성 -> 재사용
+- factory			: 객체 생성 책임을 위임
+- abstract factory	: 관련된 객체들을 묶어서 (합성) 생성
+- builder			:  복잡한 객체를 method chaining으로 생성
+- prototpye		: 객체 복제 생성
+
+registry pattern : 생성패턴X 
+
+Structural pattern(구조패턴)
+addapter : 호환되지 않는 코드 연결
+bridge : 추상부 | 구현부 분리하여 독립적으로 확장
+composite : 단일 객체 | 객체 묶음 같은 형태로 사용
+decorator : 기존 코드 변경하지 않고 기능 동적 추가
+facade : 복잡한 서브시스템 대신 간결한 인터페이스를 통해 사용
+flyweight : 객체 재사용
+proxy : 실제 객체에 대한 접근 제어
+
+
+Behavioral pattern(행위패턴)
+chain of responsibility (책임연쇄): 요청을 처리할 수 있는 객체가 나타날 때까지 요청을 다음 객체로 전달
+command(커맨드) : 요청(작업)을 별도로 객체로 캡슐화
+interpreter(인터프리터) : 정해진 문법이나 표현식을 객체로 구성하고, 해당 표현식 해석
+iterator(이터레이터) : 컬렉션 내부의 데이터 구조를 노출하지 않고, 요소에 순차 접근
+* mediator(중재자) : 여러 객체 간의 직접적인 통신을 줄이고, 중재자 객체를 통해 상호작용
+momemto(메멘토) : 객체의 내부 상태를 별도 객체에 저장하고, 필요시 저장상태 복원
+observer(옵저버) : 한 객체의 상태가 변경되면 이를 관찰하는 여러 객체들에게 알림
+* state(상태) : 객체의 내부 상태에 따라 객체의 행동이 달라지도록 분리
+template method(템플릿메소드) : 알고리즘의 전체 실행 순서를 부모 클래스에서 정의, 세부 구현을 자식 클래스에게 위임
+visitor(방문자) :  객체의 구조를 변경하지 않고, 새로운 작업을 외부 visitor 클래스로 분리
+* strategy(전략) : 알고리즘을 캡슐화하여 실행중 바꿔 끼울수 있다.
+
+
+* DI / IoC
+
+* Dependency Injection : 의존성 주입
+* Inversion of Control : 제어 역전
+
+
+포폴 수정 필요====================================================
+
+노션에서는 달력? 간특차트? 내가 한걸 눈에 잘보이게!
+타켓분석이 들어가야한다 
+프로젝트 전체의 압축된 정보가 들어가야한다. 
+검증 이미지가 우리사이트에 맞는지? 아닌지? 이런게 검증이다
+
+
+노션 기능 추가
+기술스택 다있던지 다없던지
+
+소개 - 문제인식 타켓 기대효과(핵심기능) 명확하게 나눠야 한다.
+영상은 링크나 토글로만 
+서비스에 대한 설명이 부족 -> 전체기능  담당기능 앞부분
+꿀팁게시판 가져오는 부분
+검색부분 -> 서치엔진에 대한 설명도 필요
+회고 부분은 필요 없다 X = 트러블슈팅   
+아쉬운점을 구현했는지 여부도 중요 할것만!! 
+핵심로직 코드는 굳이 필요없다.  오히려 마이너스
+트러블슈팅에서 사용자가 사용하다 생기는 오류나 데드락 같은 경우가 좋음 코드는 빼고 작성하기
+다른 기술을 썼을때는 어떻게 로직 작성하는지도 추가하면 좋다
+
+
+Day62 11월 20일 디자인 패턴 행동패텅 ==========================
+
+1. 행동 패턴(Behavioral Pattern)의 개념과 필요성을 이해하고 GoF 디자인 패턴 23개 중 행동 패턴 11종 특징과 객체 간 책임 분배 및 상호작용 구조를 설명할 수 있다.
+
+2. {어떻게 동작할건지} 전략(Strategy), 상태(State), 템플릿 메소드(Template Method) 패턴을 이해하고 알고리즘 교체, 객체 상태에 따른 동작 변경 및 공통 처리 절차를 Java 클래수로 구현할 수 있다.
+
+3. 옵저버(Observer), 중재자(Mediator), 명령(Command) 패턴을 이해하고 객체 간 이벤트 전달, 상호작용 조정 및 요청의 객체화를 구현할 수 있다.
+
+4. 책임 연쇄(Chain of Responsibility) 반복자(Iterator), 방문자(Visitor) 패턴을 이해하고 요청 처리의 책임분배, 컬렉션 순회 및 객체 구조와 처리 로직의 분리를 구현할 수 있다.
+
+5. 메멘토(Memento), 인터프리터(Interpreter)패턴을 이해하고 객체 상태의 저장, 복원 및 문법 규칙에 따른 표현식 해석 구조를 구현할 수 있다. 
+
+
+
+class Mediator {
+public void notify(String msg) {
+System.out.println("Mediator relays: " + msg);
+}
+
+}
+class Component {
+private Mediator mediator; // 중재자     has ~a 관계  private Mediator mediator = new Mediator() X 
+
+public Component(Mediator mediator) {
+this.mediator = mediator;
+}
+
+
+public void action() {
+mediator.notify("Action triggered");
+}// 중재자에게만 메시지를 전달하겠다.
+}
+public class TestMediator {
+public static void main(String[] args) {
+Mediator mediator = new Mediator();
+Component comp = new Component(mediator);       Component를 생성해서 중재자를 연결(DI= 의존성주입 = Component는 mediator에 의존하고 있다)
+
+comp.action(); // 3. 실행
+
+
+.xml
+	<bean id = "meidator" class = "mediator" />
+	<bean id = "comp" class="Component" >
+	<constructor-arg ref="mediator"/>  생성자 주입  constructor_Injection
+	</bean>
+
+오늘 기초프로젝트팀 마지막
+다음주 응용프로젝트팀으로 
+
+회의록 일일보고서  - 매일 작성
+
+
+Day 63 Spring Framework IoC / DI(의존성 주입) ===========================================================
+
+1. Spring Framework의 개념과 핵심 구조를 이해하고 객체지향 설계 원칙 및 디자인 패턴과의 연관성을 설명할 수 있다.
+
+2. IoC(inversiont of Control, 제어의 역전)의 개념을 이해하고 객체 생성 및 생명주기 관리의 제어권을 Spring 컨테이너에 위임하는 구조를 설명할 수 있다.
+
+3. DI(Dependency Injection, 의존성 주입)의 개념을 이해하고 생성자 주입(Constructor Injection), Setter 주입을 활용하여 객체 간 결합도를 낮추는 구조를 구현할 수 있다.
+
+4. Spring IoC Container(Application Context)와 Bean의 개념을 이해하고 XML 기반 Bean 등록, 의존성 주입 및 싱글톤(Singleton) 관리 방식을 구현할 수 있다.
+
+5. Java객체 직접 생성(new)방식과 Spring DI방식을 비교하고 인터페이스와 다형성을 활용하여 유지보수성과 확장성이 높은 객체지향 프로그램을 구현할 수 있다.
+
+
+    File과 Folder는 각자 데이터만 가지고 있고, accept(sizeVisitor)를 통해 SizeVisitor가 각 타입에 맞는 출력(visit(File) / visit(Folder))을 수행하는 방문자 패턴을 만들어 보자.  
+    (하위 계층 구조없이 단일폴더(1개), 단일파일(1개)만 두고 사이즈를 출력하는 방문자 패턴)
+
+
+package com.sec11.Visitor;
+
+// 1. 방문자 인터페이스: 파일과 폴더 각각을 방문할 때 할 일 정의
+interface Visitor {
+    void visit(File file);
+    void visit(Folder folder);
+}
+
+// 2. 요소 인터페이스: 방문자를 받아들이는 창구
+interface Element {
+    void accept(Visitor visitor);
+}
+
+// 3. 단일 파일 클래스
+class File implements Element {
+    final String name;
+    final int size; 
+
+    File(String name, int size) {
+        this.name = name;
+        this.size = size;
+    }
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+}
+// 4. 단일 폴더 클래스 (자신의 크기/정보를 가짐)
+class Folder implements Element {
+    final String name;
+    final int size; // bytes
+
+    Folder(String name, int size) {
+        this.name = name;
+        this.size = size;
+    }
+
+    @Override
+    public void accept(Visitor visitor) {
+        visitor.visit(this); 
+    }
+}
+
+// 5. 구체 방문자: 파일과 폴더의 사이즈를 출력
+class SizeVisitor implements Visitor {
+    @Override
+    public void visit(File file) {
+        System.out.println("파일 [" + file.name + "] 크기: " + file.size + " bytes");
+    }
+
+    @Override
+    public void visit(Folder folder) {
+        System.out.println("폴더 [" + folder.name + "] 크기: " + folder.size + " bytes");
+    }
+}
+public class TestSingleVisitor {
+    public static void main(String[] args) {
+        Element file = new File("note.txt", 500);
+        Element folder = new Folder("docs", 2048);
+        Visitor sizeVisitor = new SizeVisitor();
+        file.accept(sizeVisitor);
+        folder.accept(sizeVisitor);
+    // File과 Folder는 각각의 데이터만 가지고 있고, accept(sizeVisitor)를 통해 sizeVisitor가 각 타입에 맞는 출력(visit(File) | visit(Folder) 를 수행한다.
+    }
+}
+
+===================================================================================
+AOP (Aspect Oriented Programing) : 관점 지향 프로그래밍
+- concern : 관점, 관심사, 기능
+	cc (core concern) : 핵심 관심사
+ 	ccc (cross cutting concern) : 공통 관심사
+- 용어 
+	Advice : 공통 관심사를 코드로
+	Pointcut : advice를 추가할 위치 결정(joinpoint)
+	Advisor : advice+pointcut
+	Aspect : 공통 관심사를 모듈화
+
+IoC / DI
+
+.xml <bean> ref=
+Constructor / Setter Injection
+
+<context:component-scan base+package=""/>
+
+@Component -> Bean
+@Autowired -> Injection
+
+AOP 관점 지향 프로그래밍
+
+
+Day64 11월 24일 Spring Bean 설정 및 의존성 주입 심화 ============================================
+
+1. Spring Bean 설정 방식(xml, Annotation, javaConfig)의 특징과 차이점을 이해하고 설정 방식에 따라 객체를 등록하고 관리할 수 있다.
+	XML : beans.xml 빈 등록하고 <bean> 태그에 클래스 지정 _기존 프로젝트에서 빈을 XML로 관리하거나, 빈 구성만 추출해서 병합할때 사용
+	Annotation : 클래스에 @Component 를 붙이고 패키지를 스캔 _직접 작성한 클래스를 컴포넌트 스캔하고자 할때, 프로그램간 페이지 변환
+	JavaConfig : AppConfig 설정 클라스@Configtation 를 만들고 @Bean 선언된 메소드 객체를 생성해서 리턴 _외부 라이브러리 객체 등록, 생성옵션을 지정
+
+2, Annotation 기반 Bean 등록 방식을 이해하고 @Component, @Controller, @Service, @Repository 및 @ComponentScan을 활용하여 계층별 객체를 자동으로 등록할 수 있다.
+	@Component _컴포넌트 스캔으로 빈 등록, @Controller, @Service _BIZ+Service, @Repository _DAO, @ComponentScan _컴포넌트를 검색할 패키지 범위설정
+
+
+3. 의존성 자동 우입(Autowiring) _DI의 개념을 이해하고 @Autowired, @qualifier, @Primary를 활용하여 의존 객체를 선택하고 주입할 수 있다.[class | method위에 선언]
+	@Autowired _생성자, 필드, 세터등에 선언 의존 자동 주입, @qualifier _주입할 빈의 후보를 줄여주는 역할, @Primary _우선 선택
+
+
+4. JavaConfig 기반 Bean 설정 방식을 이해하고 @Configuration[class 위], @Bean[method 위]을 활용하여 Java 클래스에서 객체 생성 및 의존관계를 설정할 수 있다.
+
+5. Bean의 생명주기(LifeCycle)와 Scope의 개념을 이해하고 singleton, prototype의 객체 생성 및 관리 방식과 @PostConstruct, @PreDestroy를 활용한 초기화, 소멸 처리를 구현할 수 있다.
+	@Scope('prototype') @PostConstruct _빈초기화 메스드 위에 선언: 의존성주입이 끝난 후 실행, @PreDestroy _ 소멸 메소드 위에
+
+응용프로젝트 : 개발자 유료 구독 기반 SNS 서비스
+
+필수 기능
+- 회원(관리자 포함) 
+- 게시판 : 팔로우 팔로워, 좋아요
+- 댓글
+- 결제
+- 구독 1개월 , 3개월 1년 등등 기간 (Scheduler | MessageQueue)
+- 알림( 구독, 팔로우 , 좋아요. 댓글 등등) -> 실시간
+
+추가 기능(여력이 된다 하면...)
++ 채팅 
++ 문자 | 이메일 전송
+
++ 타겟은 변경!!
+
+Day65 11월 25일 Spring AOP 개념 및 XML 기반 구현 ===============================================================
+1. AOP(Aspect Oriented Programming, 관점 지향 프로그래밍)의 개념과 필요성을 이해하고 핵심 관심사(Core Concern)와 횡단 관심사(Cross-Cutting Concern)의 차이를 설명할 수 있다.
+
+2. IoC, DI, AOP의 개념과 연관성을 이해하고 객체 생성, 의존성 관리 및 공통 관심사를 분리하는 Spring Framwork의 핵심 설계 원리를 설명할 수 있다.
+
+3. AOP의 핵심 구성 요소인 Aspect, Advice, Pointcut, JoinPoint, Advisor, Target, Proxy의 역할과 상호작용 구조를 이해하고 설명할 수 있다.
+
+4. 프록시 패턴(Proxy Pattern)**과 Spring AOP의 연광성을 이해하고 JDK Dynamic Proxy와 CGLIB 기반의 프록시 객체 생성 및 메소드 호출 원리를 설명할 수 있다.
+
+5. XML 기반 AOP설정(aop:config, aop:aspect, aop:pointcut)을 활용하여 비즈니스 로직과 공통 관심사를 분리하고 메소드 실행 전후에 부가 기능을 적용할 수 있다.
+
+
+
+1. depends-on을 통한 빈 초기화 순서 제어 : beanOne이 초기화 되기 전에 manager 빈을 먼저 생성 및 초기화로 순서 강제
+<bean id="beanOne" class="ExampleBean" depends-on="manager"/>
+<bean id="manager" class="ManagerBean" />
+
+2. @Lazy를 통한 지연 초기화(Lazy Initialization) : 스프링 컨테이너 시작시 바로 생성하지 않고, 실제로 빈이 처음 요청될때 생성
+@Bean
+@Lazy
+ExpensiveToCreateBean lazy() {
+	return new ExpensiveToCreateBean();
+}
+@Bean : 싱글톤 정책 컨테이너 시작시점에 즉시 생성
+AnotherBean notLazy() {
+	return new AnotherBean();
+}
+
+3. ApplicationContextAware로 prototype 빈 매번 조회
+// Spring-API imports
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+
+// CommandManager인 싱글톤 빈 안에서 매번 요청할 때마다 새로운 프로토타입의 빈Command을 사용하기 위한 구문
+public class CommandManager implements ApplicationContextAware {
+
+	private ApplicationContext applicationContext;  // 스프링 컨테이너
+
+	public Object process(Map commandState) {
+		Command command = createCommand(); //매번 호출할 때마다 command빈이 호출된다
+		command.setState(commandState); // 프로토타입으로 변경
+		return command.execute();
+	}
+
+	protected Command createCommand() {
+		// 컨테이너에서 'comman'를 직접 호출 => getBaen()으로 다른 빈을 조회
+		return this.applicationContext.getBean("command", Command.class);
+	}
+		어플리케이션 이벤트 연동 | 리소스 조회 | 다국어 메시지 조회 등 추가 로직 구현 가능
+
+	public void setApplicationContext(
+			ApplicationContext applicationContext) throws BeansException {
+		this.applicationContext = applicationContext;
+	}
+}
+==================================================================================
+	ApplicationContextAware : 스프링 초기화 과정에서 setApplicationContext(ApplicationContext)를 호출하도록 구현되며 Spring 빈이 관리하도록 구성되어 있다
+	  getBaen()으로 다른 빈을 조회 | 어플리케이션 이벤트 연동 | 리소스 조회 | 다국어 메시지 조회 등
+==================================================================================
+
+4. @Lookup 메서드 주입으로 prototype 빈 조회 : 추상메서드를 동적으로 구현
+	=> 스프링이 CommnadManager의 하위 클래스를 만들어 createCommand를 재정의한다.
+	=> Commnad command = createCommand(); 를 호출할 떄마다 myCommand 빈을 조회한다.
+	* 싱글톤 CommandManager에서 실행할 때마다 새 명령 객체가 필요하다면 myCommand를 프로토타입으로 등록하고 @Lookup으로 가져온다.	
+
+public abstract class CommandManager {
+	public Object process(Object commandState) {
+		Command command = createCommand();
+		command.setState(commandState);
+		return command.execute();
+	}
+
+	@Lookup("myCommand")
+	protected abstract Command createCommand();
+}
+
+@Lookup이 없으면 
+
+@Bean
+Command myCommand() [return new Command();}
+
+
+
+Day66 11월 26일 Spring AOP Annotation 밒 JavaConfig 기반 구현 ============================================================
+
+1. @Aspect 어노테이셔 기반 AOP의 선언 방식과 동작 구조를 이해하고 기존 XML 기반 AOP 설정 방식과 비교하여 구현할 수 있다.
+
+2. Advicedml 5가지 유형(@Before, @After @AfterReturning, @AfterThrowing, @Around)의 실행 시점과 특징을 이해하고 목적에 맞게 적용할 수 있다.
+
+3. Pointcut 표현식(execution, within, @annotation 등)을 활용하여 패키지, 클래스, 메소드 및 어노테이션 단위로 AOP적용 대상을 지정할 수 있다.
+
+4. JoinPoint와 ProceedingJoinPoint의 차이를 이해하고 메소드 정보, 매개변수, 반환값 및 실행 흐름을 제어할 수 있으며, 
+	@Configuration, @EnableAspectAutoProxy를 활용하여 JavaConfig 기반 AOP를 구현할 수 있다.
+
+5. AOP의 실무 활용 사례(Logging, Security, Transaction, Performance Monitoring)를 이해하고 메소드 실행 시간 측정, 로그 기록 및 예외 처리 등의 공통 기능을 구현할 수 있다.
+
+ 
+    * Proxy 패턴 : ImageProxy가 파일명만 저장하고, disp()가 호출되면 실제 이미지 객체 Img를 만들어 view()에 표시 작업을 맡긴다
+  
+          => ImageProxy가 실제 이미지 객체 Img를 대신해 요청을 먼저 받고, Img를 언제 만들고 호출할지 결정하는 구조  
+          => 프록시의 역할은 접근을 제어하는 것이고, 이 예제에서 제어하는 것은 실제 객체의 생성 시점
+
+           class  ImageProxy  { 
+                       private final String filename; 
+                       private Img realimg;  
+                       
+                      ImageProxy( String  filename) { this.filename = filename; // 프록시 생성 시에는 파일명만 저장 } 
+
+                      void disp() {
+                                         realimg  = new   Img(filename); // 실제 호출 시점에 생성한다. 
+                                         realimg.view(); // 실제 객체에 표시 작업을 맡김
+                       }  
+      	    } 
+
+
+
+Day 67 11월 30일 - Spring AOP활용 및 Spring JDBC
+
+1. Spring AOP의 실무 활용 구조를 이해하고 DAO 및 Service 계층에 로그 기록, 실행 시간 측정, 예외 처리 등의 공통 기능을 적용할 수 있다.
+
+2. 기존 JDBC와  Spring JDBC[spring-jdbc(jdbcTemplate), MySQL Connector/J]의 차이점을 이해하고 데이터 베이스 연결, SQL 실행, 예외 처리 및 자원 관리의 공통화 구조를 설명할 수 있다.
+
+3. DataSource와 jdbcTemplate의 개념과 역할을 이해하고 Spring DI를 활용하여 데이터베이스 연결 및 SQL실행 객체를 Bean으로 등록하고 관리할 수 있다.
+
+4. jdbcTemplate의 주요 메소드(excute(), update(),query(), queryForObject())와 RowMapper<T> 인터페이스를 활용하여 CRUD 및 조회 결과의 객체 매핑을 구현할 수 있다.
+
+==================================================================================================
+	https://docs.spring.io/spring-framework/reference/data-access.html
+
+1) Transaction Management : 커밋과 롤백  @Transactional  | TransactionTemplate
+2) DAO Support	: 데이터 계층을 만들고 데이터 예외 처리  @Repository  |  DataAccessException 계열처리
+3) Data Access with JDBC : 개발자가 SQL 작성하고 Spring c&c 연결, 실행 등 관리  jdbcTemplate.query()로 조회  | RowMapper<T>
+4) Data Access with R2DBC : RDBMS를 리액티브 방식으로 관리   DatabaseClient + R2DBC Driver  | Flux 로 반환
+5) Object Relational Mapping (ORM) Data Access : [Java엔티티 + DB테이블을 매핑] + JPA  | Mybatis | JPA-Hibernate 등등
+										     EntityManager
+6) Marshalling XML by Using Object-XML Mappers(OXM) : Java 객체 + xml = 양방향 변환관리 | xml로 객체를 읽어서 처리
+
+
+
+
+
+Day68 12월 1일 Spring JDBC 입문 및 데이터 접근 구조 ======================================
+
+1. Spring Framwork의 Data Access구조를 이해하고 JDBC, MyBatis, JPA 등 데이터 접근 기술의 특징과 활용 목적을 설명할 수 있다.
+		- JDBC : Java에서 SQL 실행하는 기반 API
+		- MyBatis : SQL + [SQL Mapper _SQL은 개발자가 직접 작성을 하고, 실행시 파라미터와 조회결과를 Java객체로 주고받는 연결 구조] + Java객체 
+		- JPA : 엔티티와 테이블을 매핑하는 ORM 
+
+2. Spring JDBC 개발 환경을 구성하고 Maven 활용하여 spring-jdbc(jdbcTemplate), MySQL Connector/J 등 필요한 라이브러리를 설정할 수 있다.
+
+3. DataSource인터페이스와 구현 클래스(DriverManagerDataSource, SimpleDriverDataSource _요청할 때마다 연결객체, HikariDataSource_Pool)의 특징을 이해하고 
+  					    커넥션 풀(Connection Pool)의 개념과 필요성을 설명할 수 있다.
+
+4. Spring JDBC의 Template 패턴을 이해하고 jdbcTemplate(Sql=?), NameParameterJdbcTemplate(:name)의 SQL실행 방식과 매개변수 전달 구조를 비교하여 활용할 수 있다.
+
+5. Sprinf JDBC의 데이터 접근 계층(DAO Support)을 이해하고 DataAccessException 기반의 예외 처리 및 @Repository를 활용하여 데이터 접근 객체를 구현할 수 있다.
+
+*** Spring JDBC는 DataSource로 DB 연결하고, jdbcTemplate로 CRUD 실행한다
+Insert	 -> jdbcTemplate.update("sql", args);
+Select ALL -> jdbcTemplate.query() | RowMapper<T>
+Select One -> jdbcTemplate.queryForObject()
+Update	-> jdbcTemplate.update("Update emp set ename=? where empno=?l", "홍길동", 12);
+Delete	-> jdbcTemplate.update("sql", args);
+
+Day70 12월 3일 Spring Transaction 심화 및 R2DBC =====================================================================
+
+1. 트랜잭션 전파( Transaction Propagation)의 개념을 이해하고 @Transactional 이 선언된 메소드 간 호출 시 기존 트랜잭션의 참여여부와새로운 트랜잭션 생성 방식을 설명할 수 있다.
+	- Propagation.REQUIRED : 기존 트랜잭션에 참여하고, 없으면 새로 생성
+	- Propagation.REQUIRES_NEW : 기존 트랜잭션을 일시 중단하고, 독립적인 트랜잭션 생성
+
+2. 클래스 및 메소드 단위 활용하여 트랜잭션과 롤백 정책을 설정할 수 있다.
+		@Transactional 설정과 우선순위를 이해하고 readOnly, propagation, rollbackFor 및 
+		Spring 6.2이상의 @EnableTransactionManager(rollbackOn = ALL_EXCEPTION
+
+3. 블로킹(Blocking Relational Database Connectivity)의 개념을 이해하고 JDBC.jdbcTamplate, MyBatis 기반 데이터 접근 방식과 
+	R2DBC 기반 리액티브 데이터 접근 방식의 차이를 설명할 수 있다.
+
+4. R2DBC)Reactive Relational Database Connectivity)의 개념과 동작 구조를 이해하고 DatabaseClient, R2DBC Driver 및 
+	리액티브 스트림(Mono<T>, Flux<T>)을 활용하여 관계형 데이터베이스에 논블로킹 방식으로 접근할 수 있다.
+
+5. ReactiveTransactionManager와 TransactionalOperator의 역할을 이해하고 
+			Operator-style(연산자 방식)과 Callback-style(콜백방식)을 활용하여 리액티브 데이터 처리 과정의 트랜잭션 범위를 지정할 수 있따.
+	- Operator-style : work.as(tx:transactional)
+	- Callback-style : tx.execute(status) 
+
+
+
+Day71 12월 4일 MyBatis-Spring 연동 심화 =====================================================================
+
+1. MyBatis Core의 개념과 데이터 접근 구조를 이해하고 기존 JDBC, Spring jdbcTemplate과 MyBatis의 SQL 실행 및 객체 매핑 방식의 차이를 설명할 수 있다.
+
+2. mybatis-config.xml을 활용하여 MyBatiss 환경을 구성하고 SqlSessionTemplate, MapperFactoryBean, MapperScannerConfigurer를 활용하여
+    Spring DI 기반의 데이터 접근 계층을 구현할 수 있다.
+
+4. XML Mapper와 Annotation 기반 SQL 매핑 방식을 이해하고 resultType, resultMap, parameterType, #{}, ${}의 차이와 활용 방법을 이해하여
+    CRUD 및 연관 데이터 조회를 구현할 수 있다.
+
+5. MyBatis 동적 SQL(Dynamic SQL = 실행할때 입력값에 따라 SQL 문자이 달라짐)의 
+						주요 태그(if, choose, when, othterwise, set, foreach, trim)를 활용하여 
+    						다중 조건 검색 및 동적 SQL을 구현하고 Spring의 선언적 트랜잭션 관리와 연동할 수 있다.
+			ex) select name, addr, phone from person
+						<where> <if test="name !=null and name != "> name=#{name}; </if></where> => 조건절이 생기거나, 빠지는 등의 문장 구조생성
+
+
+	* SQL개발자가 작성하고, Mapper메소드를 호출하면 MyBatis가 값을 바인딩하고 결롸를  Java객체로 매핑한다.
+	=> SQL을 직접 동적 제어하고, 파라미터 바인딩과 조회결과를 객체변화하여 리턴되기 때문이다.
+
+JPA : 객체와 관계형 DB테이블을 매핑하는 ORM(Object Relational Mapping) -> Object(query 작성할 필요 X)
+
+
+Day72 12월 7일 JAP 및 엔티티 연관관계 매핑
+
+1. ORM(Object Relataional Mapping_ class+[Mapping]+DB)과
+	 JPA(Java Persistence API_ 자바기반의 ORM 표준 인터페이스 명세서)의 개념을 이해하고 
+	 JDBC, MyBatis, JPA의 데이터 접근 방식 및 객체 매핑 구조의 차이를 설명할 수 있다.
+		- JPA : 엔티티와 매핑 데이터를 중심으로 {상태변화_필드값 바꾸기=setter 를 추적}하고 적절한 SQL을 생성 실행한다.
+
+2. JPA(ORM 표준 인터페이스 명세서)와 Hibernate(명세서에 따른 대표구현체)의 관계를 이해하고 
+	@Entity @Tabel @Id, @GeneratedValue, @Column(컬럼명,길이,nullable,제약조건명 등) 을 활용하여 Java객체와 데이터베이스 테이블을 매핑할 수 있다.
+
+	@Entity -> jpa가 관리하는 엔티티 클래스 지정 | 기본생성자(protected이상)필수. final지향
+	class emp(){}
+
+	@Tabel("emp") -> 매핑할 테이블명, 인덱스, 제약조건 지정
+	class emp(){}
+
+
+3. 영속성 컨텍스트(Persistence Context)의 개념과 엔티티의 생명주기(비영속, 영속, 준영속, 삭제)를 이해하고 EntityManager를 활용하여 CRUD를 구현할 수 있다.
+
+	영속성 컨텍스트(Persistence Context: 엔티티를 영구저장하는 환경) : EntityManager를 통해서 관리된다
+	 - 관리 순서 : 1차 캐시 -> 동일성 보장확인 -> SqL저장소 쓰기지정 -> 변경감지 _Dirty Check 
+
+EMP 조회 -> Emp 객체 보관 -> 급여 변경 -> flush()로 UPDATE 실행 -> commit()으로 확정
+	* 사원테이블에서 사원번호가 7369를 찾아서 봉급을 950으로 변경하자
+ex)
+같은 영속성 컨텍스트와 트랜잭션 안에서 실행
+[1차 캐시] 처음 조회한 사원(EMPNO = 7369)을 영속성 컨텍스트에 보관
+Emp a = em.find(Emp.class, 7369);
+
+[1차 캐시 재사용] 같은 사원번호로 다시 조회하면 보관된 객체를 리턴
+Emp b = em.find(Emp.class, 7369);
+
+[동일성 보장] a와 b는 같은 Emp 객체 확인
+System.out.println(a == b); // true
+
+[쓰기 지연] 이 시점에는 메모리의 급여 값이 변경
+UPDATE SQL은 이후 flush() 시점에 실행
+a.setSal(950);
+
+같은 객체를 참조하므로 b에서도 바뀐 급여 확인
+System.out.println(b.getSal()); // 950
+
+[변경 감지] JPA가 관리 중인 Emp의 급여 변경을 감지
+[flush] UPDATE SQL을 실행해 변경을 DB에 반영.
+em.flush();
+
+[커밋] 트랜잭션이 커밋되면 급여 변경이 확정 : 트랜잭션이 명시되지 않으면 불가
+
+
+4. 엔티티 간 연관관계 매핑(RelationShip Mapping)의 개념을 이해하고 관계 유형에 따른 어노테이션을 활용하여 객체 간 관계를 구현할 수 있다.
+ - 1:1(One-to-One) : @OneToOne
+ - 1: N(One-to-Many) : @OneToMany
+ - N:1(Many-to-One) : @ManyToOne
+ - N:M(Many-to-Many) : @ManyToMany _수정or재사용 힘듬 = {@OneToOne + @OneToMany로 실수에서 활용한다.}
+
+
+5. 단방향 양방향 연관관계와 연관관계의 주인(Owner)을 이해하고 @JoinColumn, mappedBy, 
+				@JoinTabel(N:M)을 활용하여 객체 간 참조 관계와 데이터베이스의 외래키(FK)를 매핑할 수 있다.
+
+	- 연관관계(Owner) : 객체는 양방향 참조가 가능하지만 DB는 FK를 가진쪽이 결정한다.
+	- 양방향 매핑에서는 욀래키를 관리(등록, 수정, 삭제) 하는 쪽이 연관 관계의 주가 되고, 반대편인 mapperBy="주테이블의 필드명" 을 붙여서 읽기 전용의 역할을 부여한다.
+
+   - Spring.io
+	Spring Data Commons : Spring Dataa의 공통 모듈, CrudRepository, Pagable의 공통 타입
+	Spring Data JPA : JpaRepository 제공
+	Spring Data KeyValue : 키, 값. Map 등 관리 모듈
+	Spring Data Relational : Spring Data JDBC_ CrudRepository + R2DBC_ReactiveCrudRepository, Monp | Flux
+
+* 1)JPA는 Java 객체를 DB에 저장 및 조회하는 방법을 정한 약속이고, Hibernate는 그 약속에 따라 실제로 DB작업을 해주는 라이브러리이다.
+     => EntityManager.persist(emp)를 호출하면, JPA는 persist()가 어떤 역할을 하는지 정하고, Hibernate는 실제 사원데이터를 저장할 insert sql을 만들어서 실행한다.
+
+   2)사원테이블과 부서테이블의 관계에서 코드 작성을 하게되면, JPA표준으로 엔티티를 매핑하고 => Hubirnate는 매핑을 구현하고 => Spring Data JPA's JpaRepository로 저장조회
+     이때 Commons는 공통기능을 제공한다.
+
+   3)JpaRepository란 서비스가 데이터를 저장하거나 조회할때 사용하는 데이터 접근계층이다.
+	=> public interface EmpRepository extends JpaRepository<Emp, Integer>{ }   => 인터페이스를 선언하게 되면 Spring Data JPA가 CRUD를 제공한다
+
+	@NoRepository  => 공통메소드를 제공해서 확장 인터페이스를 정의용, 스프링빈으로 등록하거나 생성X
+	public interface JpaRepository<T,ID>
+	extends ListCrudRepository<T,ID>, ListPagingAndSortingRepository<T,ID>, QueryByExampleExecutor<T>
+
+학습방법 : Spring.io 의 4개 도움말을 확인 -> 엔티티 간 연관관계 매핑 -> JpaRepository설명과 함께 영속성 컨텍스트의 개념
+ 		= Calc 4칙연산의 결과를 프로세싱하는 JPA를 구현해보자
+		= 사원테이블을 CRUD하는 로직을 프로세싱하는 JPA를 구현해보자
+
+
+Day73 12월 8일 - JPA심화, Spring MVC  + Spring Boot 이해도
+
+1. Spring MVC(Model-view-Controller)의 개념과 아키텍처를 이해하고 
+	DispatcherServlet _요청을받아 처리를 조율하는 FrontController
+	HandlerMapping _핸들러 검색
+	HandlerAdapter _매개인자를 준비하고 핸들러 실행 =>  7788사번을 empno로 바인딩해서 메소드를 호출  
+ 	ViewResolve
+	의 역할과 Front Controller 패턴 기반의 웹 요청,응답 처리 흐름을 설명할 수 있다.
+
+ - 요청이 어떤 메소드로 연결될까?  브라우저요청(Request) -> DispatcherServlet -> 핸들러 검색 실행 -> 모델, 뷰 이름 리턴 -> 뷰 렌더링 -> Http응답(Response)
+							HttpRequest -> DispatcherServlet -> HnadelerMapping -> HandlerAdapter -> ViewResolve -> HttpResponse
+
+2. SpringBoot의 개념과 특징을 이해하고 기존 SpringFramework와의 차이점,
+					자동 설정(Auto Configuration: 클래스패스, 설정값, 등록된 빈 등)
+					Starter Dependency(MVC 의존성, spring-boot-starter-web)
+					내장 서버(Embeded Server : SpringApplication.run()으로 어플리케이션 + 내장서버 실행)
+					@SpringBootApplication = @SpringBootConfigurations + @EnableAutoConfiguration + @ComponentScan 의 역할을 설명할 수 있다.
+
+	- 웹 어플리케이션을 어떻게 시작할까? SpringFramwork는 DI와 MVC를 제공하고 SringBoot는 그 위에서 어플리케이션 설정과 실행을 간소화시켜서 연동한다.
+
+
+
+
+3. Spring MVC의 주요 클래스 및 인터페이스인 
+			Model 	: 뷰에 전달할 데이터 추가   model.addAttribute("emp", emp);   "emp" = emp;
+			ModelMap : 뷰에 전달할 데이터를 Map key-value로 전달 modelMap.addAttribute("dept", dept); "dept":dept  key:value 
+			ModelAndView : 모델테이터 + 뷰 이름   new ModelAndView("emp/detail").addObject("emp", emp);
+			View : 모델 데이터를 사용해서 화면에 랜더링
+			ResponseEntity<T> : Http응답 상태코드, 헤더, 본문지정 
+			역할을 이해하고 {데이터 전달 및 화명 처리방식= 모델,뷰 이름 리턴 -> 뷰 렌더링}을 구현할 수 있다.
+
+	*  컨트롤러에 요청매칭된 메소드 코드 return emp/detail; 작성하면 view이름이다
+
+
+4. 웹 요청 및 응답 처리 어노테이션을 활용하여 웹 어플리케이션을 구현할 수 있다.
+	@Controller, @RestController, @RequestMapping, @GetMapping, @PostMapping, 
+	@RequestParam _ 쿼리 파라미터 등 요청된 파라미터를 인자로 바인딩  /emp?keyword='king' -> keyword
+	@PathVariable _URL 경로 일부를 인자로 바인딩   /emp/7788 -> @PathVariable int empno
+	@ModelAttribute _폼 필드 객체에 바인딩
+
+	@RequestBody  _요청을 객체로 변환  Json -> EmpRequest
+	@ResponseBody  _ 리턴값을 HTTP 응답 본문에 기록   EmpResponse -> Json
+
+	- 값이 어디에서 들어올까? 요청 및 응답 처리 어노테이션
+
+5. SpringBoot, SpringMVC + Spring Data JPA의 통합 구조를 이해하고 Controller -> Service -> Repository -> DB의 계층별 역할과 
+							Thymeleaf 기반 화면 처리 : GET /emp/7782  -> 조회 결과를 Model에 담고 emp/detail  리턴하고 HTML로 이동
+							REST API 기반 데이터 처리 : GET /api/emp/7782 -> 조회 결과를 응답 dto에 담고  ResponseEmtity로 리턴후 상태코드+Json으로 리턴
+							흐름을 구현할 수 있다. 
+
+	* Controller -> EmpService.findById(7788) -> EmpRepository.findById(7788) -> DB 
+	* /emp?keyword="KING" 에서 검색어 바인딩 -> emp/7782 에서 상세 화면 확인 -> /api/emp/7782 에서 같은 사원의 JSON 응답확인 
+
+
+
+JWT : Header.Payload.Signature
+ - header : tyep+ hash algorithm
+ - payload : data
+ - signature : header + payload 후 hash algorithm으로 무결성 검증
+
+
+SecurityConfig
+
+SessionCreationPolicy.STATELESS : server는 token의 유효성만 검사(session에 정보를 담지 않는다)
+
+
+Day74 ~ 75 12월 9일 ~ 12월 10일  SpringBoot 웹 심화 및  Spring Security ============================================================================
+
+* 요청이 컨트롤러에 도달하기 전에 로그인상태오 접근 권한을 어디에서 검사하는지 확인!!
+	ex) 사원관리에서 로그인 | 로그아웃을 연결하고, 목록은 로그인 사용자, 삭제는 관리자만 허용하는 방식을 접목 
+
+1. SpringBoot 기반 웹 애플리케이션의 요청,응답 처리 구조를 이해하고
+					HttpSession _서버에서 사용자 객체 생성 관리 : 세션기반 인증 로그인 상태 
+					Cookie _브라우저 저장(조건이 맞는 요청에 함께 전송되는 값)
+					Filter _서블릿에 도달하기 전후로 요청-응답 처리(요청 로그 기록, Spring Security 필터체인 연결) 
+					HandlerInterceptor _SpringMVC가 핸들러를 찾은 뒤 실행전후 공통처리(EmpController 호출 전후의 처리 시간 기록)
+
+					를 활용하여 사용자 상태 관리 및 웹 요청에 대한 공통 처리 기능을 구현할 수 있다.
+			
+		=> 웹 요청 처리 : 사용자 상태는 어디에 저장하고, 공통 로직은 어디에 둘까?
+			HttpRequest -> Filter_doFilter(request,response) -> DispatcherServlet -> Handeler검색 -> HandlerInterceptor.preHandle() -> Controller -> ViewResolve ->   HttpResponse
+				
+
+2. Spring Security의 개념과 보안 아키텍처를 이해하고 
+									인증(Authentication_누구인지 확인:ID, PW검증)과 인가(Authorization_권한 확인)의 차이점을 설명하며 
+									DelegationFilterProxy_보안위임, 
+									FilterChainProxy_필터체인선택, 
+									SecurityFilterChain_보안필터의 목록과 순서를 제공
+									기반의 보안 처리 흐름을 설명할 수 있다.
+
+	=> 보안 처리 흐름
+			요청 -> DelegatingFilterProxy -> FilterChainProxy -> 일치하는 SecurityFilterChain의 필터 실행 -> 접근이 허용되면 DispatcherServlet
+
+
+
+3. Spring Security의 주요 클래스 및 인터페이스인 
+			AuthenticationManager_인증조율, AuthenticationProvider_인증방식실행, UserDetails_사용자이름,비밀번호해시,권한 등 정보, 
+			UserDetailService_사용자계정 조회(JPA의 Repository호출), PasswordEncoder_비밀번호 해시 검증, 
+			SecurityContextHolder_요청에서 인증 정보를 담은 SecurityContext 접근(로그인한 사용자의 권한, 인증확인)
+
+			의 역할을 이해하고 Spring Data JPA와 연동하여 데이터베이스 기반 사용자 인증 및 권한 관리를 구현할 수 있다.
+
+	=> DB 기반 로그인 - ID, PW 누가 확인해?
+		ID, PW 폼입력 -> AuthenticationManager -> DaoAuthenticationProvider -> DB에서 사용자 조회 -> 비밀번호 검증 -> 인증정보 설정 -> 세션
+
+	[폼 로그인 흐름] https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/basic.html
+	case1 : 로그인 요청 -> AuthenticationManager -> DaoAuthenticationProvider -> DB에서 사용자 조회 -> 비밀번호 검증 -> 인증정보 설정SecurityContextHolder -> SecurityContext  세션에 저장
+
+	case2 : 다음 요청 -> SecurityContext를 세션에 복원 -> 컨트롤러나 서비스가 SecurityContextHolder 를 통해서 현재 사용자 확인
+
+	ex) 관리자가 사원을 삭제 할때 '누가 삭제했는지'
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		String name = authentication.getName();  // 현재 로그인한 관리자 이름
+
+[인증정보 설정SecurityContextHolder -> SecurityContext  세션에 저장]
+SecurityContext context = SecurityContextHolder.createEmptyContext();
+Authentication authentication =   new TestingAuthenticationToken("username", "password", "ROLE_USER");
+context.setAuthentication(authentication);
+
+SecurityContextHolder.setContext(context);
+
+
+
+4. Spring Security의 보안 설정 및 인증 방식을 이해하고 HttpSecurity_url별 접근권한, 폼 로그인, 로그아웃 등 웹 보안규칙
+									     SecurityFilterChain 빈_HttpSecurity를 필터체인에 등록
+									     @EnableWebSecurity, @EnableMethodSecurity, @PreAythorize(hasRole('ADMIN') _권한접근조사) 를 활용하여
+									로그인 로그아웃 및 접근 권한을 설정하고 CSRF, CORS , Session 기반 인증과 JWT기반 인증 방식의 차이를 설명할수있다.
+
+	- 로그인과 접근 권한을 어디에서 지정할지?
+		CSRF_로그인한 상태에서 다른 요청의 공격을 방어, CORS_브라우저에서 다른 추러의 응답을 웹페이지가 읽을수 있도록 허용범위를 설정(교차 허용 범위 설정) 
+		Session 기반 인증 : 브라우저가 보낸 세션ID로 서버에 저장된 인증상태를 확인
+		JWT기반 인증 방식 : 요청에 담긴  토큰의 서명, 만료 시간 등을 검증해 인증 정보를 확인
+
+	[JWT  인증 기반 흐름 순서]
+		1) 로그인 토큰 발급 : ID, PW -> 서버에서 사용자 인증 -> 인증성공 -> JWT발급 -> 클라이언트에 전달 
+
+		2) 이후 API 요청마다 토큰 검증 Authorizations : Bearer<JWT>로 토큰 전송 
+							-> 서버에서 서명, 완료 시간 등 검증 -> SecurityContext에 인증정보 설정 -> 접근 권한 확인 -> API응답         
+
+	 401_토큰누락 및 검증 실패,   403_유효한 토큰이지만 권한부족
+
+4.   SecurityFilterChain 빈 _ HttpSecurity를 필터체인에 등록   
+                                           
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+	@Bean
+	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+		http
+			.csrf(Customizer.withDefaults())  // 로그인한 상태에서 다른 요청의 공격을 보호
+			.httpBasic(Customizer.withDefaults())  // http 기본값으로 인증
+			.formLogin(Customizer.withDefaults()) // 폼 로그인 설정
+			.authorizeHttpRequests(authorize -> authorize   // 모든 요청에 대한 인증을 요구하도록 권한 규칙을 설정
+					.anyRequest().authenticated()
+			);
+
+		return http.build();
+	}
+
+}
+
+
+
+==================================================================================================================
+
+Getting Started로 기본 로그인 확인 -> Architecture로 필터 흐름 파악 -> Authentication으로 DB 로그인 구현 -> Authorization으로 관리자 권한 설정 -> Protection Against Exploits에서 CSRF 확인.
+
+https://docs.spring.io/spring-security/reference/servlet/index.html 
+
+1) Getting Started : Spring Boot 프로젝트에 Spring Security를 추가하고 기본 보안 동작 확인 |
+     ex : spring-boot-starter-security 추가 → 보호된 페이지 접근 → 기본 로그인 화면 확인
+
+2) Architecture : 서블릿 필터 기반의 보안 요청 처리 구조 확인 |
+	/emp요청이 DispatcherServlet에 도달하기 전에 [보안필터]를 거치는 과정
+     ex : /emp 요청 → DelegatingFilterProxy → FilterChainProxy → 요청에 맞는 SecurityFilterChain 실행
+
+	요청 -> DelegatingFilterProxy -> FilterChainProxy -> 일치하는 SecurityFilterChain의 필터 실행 -> 접근이 허용되면 DispatcherServlet
+
+3) Authentication : 로그인 요청을 보낸 사용자가 누구인지 확인 |
+     ex : 아이디·비밀번호 제출 → UserDetailsService로 DB 계정 조회 → PasswordEncoder로 비밀번호 검증 -> 인증정보 설정
+
+	=> DB 기반 로그인 - ID, PW 누가 확인해?
+		ID, PW 폼입력 -> AuthenticationManager -> DaoAuthenticationProvider -> DB에서 사용자 조회 -> 비밀번호 검증 -> 인증정보 설정 -> 세션
+
+	[폼 로그인 흐름]
+	case1 : 로그인 요청 -> AuthenticationManager -> DaoAuthenticationProvider -> DB에서 사용자 조회 -> 비밀번호 검증 -> 인증정보 설정SecurityContextHolder -> SecurityContext  세션에 저장
+	case2 : 다음 요청 -> SecurityContext를 세션에 복원 -> 컨트롤러나 서비스가 SecurityContextHolder 를 통해서 현재 사용자 확인
+
+
+4) Kerberos : Kerberos 티켓을 이용한 인증 연동 |
+     ex : 사내 도메인 로그인 → Kerberos 서비스 티켓으로 내부 업무 시스템 접속
+
+5) Authorization : 사용자 권한에 따라 URL이나 메서드 접근 허용 |
+     ex : 로그인 사용자는 사원 목록 조회 → ADMIN 역할이 있는 사용자만 사원 삭제
+
+6) OAuth2 = (외부로그인 + 토큰기반 API보안) : 외부 로그인, 액세스 토큰 발급, 보호된 API의 토큰 검증 지원 |  => JWT요청 흐름 확인
+     ex : Google 계정으로 로그인 또는 Resource Server에서 API 요청의 Bearer JWT 검증
+
+7) SAML2 : SAML 2.0 기반 통합 로그인·로그아웃 및 메타데이터 연동 | 
+     ex : 학교 통합 인증 시스템에서 로그인 → 학사 관리 애플리케이션에 접속
+
+8) Protection Against Exploits : CSRF 방어, 보안 응답 헤더, HTTPS 관련 보호, HttpFirewall 설정 |
+     ex : 사원 삭제 POST 요청 → CSRF 토큰 검증 → 유효한 요청만 처리
+
+9) Integrations : Spring MVC, Spring Data, WebSocket, Servlet API, CORS 등과 연동 |
+     ex : Spring MVC 컨트롤러에서 @AuthenticationPrincipal로 로그인 사용자 정보 확인 
+
+=========================================================================================
+
+클로드 키
+
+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
+
+
+
+
+
